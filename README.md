@@ -28,7 +28,15 @@ These are comparative guides, not measured FPS or benchmark results. Real-world 
 - NVIDIA CUDA GPUs table, CUDA release notes and driver documentation
 - TechPowerUp GPU database (relative performance cross-check)
 
-Driver and compatibility information reflects NVIDIA branches in late 2026; exact version numbers change frequently, so the app links to official download pages.
+Driver and compatibility information reflects NVIDIA branches in late 2026; exact version numbers change frequently, so the app links to official download pages. Maxwell, Pascal and Volta left the current Game Ready branch after 580.xx, with security updates scheduled through October 2028. Enterprise production branches (R535/R570/R580/R595/R620) are listed with the point releases observed in 2026.
+
+## Dataset files
+
+The Vue modules are the source of truth:
+
+- `src/data/gpus.js` — 88 GPU records with specifications, relative indices and per-card source links.
+- `src/data/drivers.js` — driver branches, lifecycle, compute capability, precision/DLSS matrices and references.
+- `src/data/gpu-atlas.json` — standalone JSON export of the same dataset for non-Vue consumers.
 
 ## Local development
 

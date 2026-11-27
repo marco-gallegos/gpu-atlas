@@ -55,22 +55,35 @@ export const driverBranches = [
     short: 'Legacy',
     badge: 'Older hardware',
     color: 'amber',
-    audience: 'Fermi, Kepler, Maxwell and Pascal GeForce cards; older Quadro generations',
+    audience: 'Fermi, Kepler, Maxwell, Pascal and Volta GeForce cards; older Quadro generations',
     cadence: 'Security/critical fixes only; no new features after transition.',
     focus: 'Keep older GPUs working with legacy APIs and applications.',
-    versions: '342.xx (Fermi, discontinued) · 390.xx (Kepler, discontinued) · 470.xx (Maxwell / Pascal).',
+    versions: '342.xx (Fermi, discontinued) · 390.xx (Kepler, discontinued) · 580.xx (final GRD branch for Maxwell / Pascal / Volta; security updates only thereafter).',
     pros: ['Keeps classic hardware usable', 'Preserves old API behaviour'],
     cons: ['No modern CUDA / DLSS features', 'No new game optimisations', 'Eventually unsupported'],
     url: DRIVER_LINKS.legacy,
   },
 ]
 
+/**
+ * NVIDIA RTX Enterprise production branches observed in 2026. These are point
+ * releases, not rolling versions — always confirm the newest build on NVIDIA's
+ * enterprise driver pages before deploying.
+ */
+export const enterpriseBranchHistory = [
+  { branch: 'R620', update: 'U3', version: '621.40', released: '2026-11-24', url: 'https://www.nvidia.com/en-us/drivers/details/288687/' },
+  { branch: 'R595', update: 'U10', version: '597.30', released: '2026-10-22', url: 'https://www.nvidia.com/en-us/drivers/details/283798/' },
+  { branch: 'R580', update: 'U12', version: '582.99', released: '2026-10-21', url: 'https://www.nvidia.com/en-us/drivers/details/282544/' },
+  { branch: 'R570', update: 'U12', version: '573.96', released: '2026-01-08', url: DRIVER_LINKS.enterprise },
+  { branch: 'R535', update: 'U21', version: '539.72', released: '2026-04-28', url: DRIVER_LINKS.enterprise },
+]
+
 export const supportTimeline = [
   { arch: 'Fermi', years: '2010–2016', status: 'Discontinued', branch: '342.xx', note: 'Compute capability 2.0/2.1; removed from modern CUDA and driver support.' },
   { arch: 'Kepler', years: '2012–2024', status: 'Discontinued', branch: '390.xx', note: 'Final legacy branch; current GRD no longer covers GK GPUs.' },
-  { arch: 'Maxwell', years: '2014–2025', status: 'Legacy only', branch: '470.xx', note: 'Moved off the current branch; CUDA 11.x / older framework builds are safest.' },
-  { arch: 'Pascal', years: '2016–2025/26', status: 'Legacy only', branch: '470.xx', note: 'GP100/GP102/104 GPUs remain on a legacy branch; sm_6.1 still widely supported in CUDA builds.' },
-  { arch: 'Volta', years: '2017–present', status: 'Enterprise / legacy mix', branch: 'Enterprise', note: 'GV100 workstation cards stay on enterprise branches; Titan V is effectively legacy.' },
+  { arch: 'Maxwell', years: '2014–2025', status: 'Legacy only', branch: '580.xx', note: 'GRD support ended in Dec 2025; branch 580 was the last to support Maxwell. Security updates continue to Oct 2028.' },
+  { arch: 'Pascal', years: '2016–2025', status: 'Legacy only', branch: '580.xx', note: 'Branch 580 was the last GRD branch for GP100/GP102/GP104; sm_6.1 is still common in CUDA builds. Security updates to Oct 2028.' },
+  { arch: 'Volta', years: '2017–present', status: 'Enterprise / legacy mix', branch: '580.xx / Enterprise', note: 'Titan V dropped from GRD after branch 580; GV100 workstation cards stay on RTX Enterprise branches.' },
   { arch: 'Turing', years: '2018–present', status: 'Supported', branch: 'GRD / Studio / Enterprise', note: 'First RT + tensor generation; DLSS 2.5-era feature set continues via current drivers.' },
   { arch: 'Ampere', years: '2020–present', status: 'Supported', branch: 'GRD / Studio / Enterprise', note: 'sm_8.0 (GA100) / sm_8.6 (GA10x); strong PyTorch / TensorFlow support.' },
   { arch: 'Ada Lovelace', years: '2022–present', status: 'Supported', branch: 'GRD / Studio / Enterprise', note: 'sm_8.9; DLSS 3 Frame Generation and AV1 dual encoders.' },
@@ -81,10 +94,10 @@ export const computeCapability = [
   { cc: '2.0 / 2.1', arch: 'Fermi', examples: 'GTX 480, GTX 580, Quadro 4000', frameworks: 'Legacy CUDA 8/9 only', status: 'obsolete' },
   { cc: '3.0 / 3.5 / 3.7', arch: 'Kepler', examples: 'GTX 680, GTX 780 Ti, Quadro K6000', frameworks: 'CUDA ≤ 11.x (older builds)', status: 'obsolete' },
   { cc: '5.0 / 5.2 / 5.3', arch: 'Maxwell', examples: 'GTX 970, GTX 980 Ti, Quadro M6000', frameworks: 'CUDA 11.8 is the safe target; modern wheels may omit', status: 'legacy' },
-  { cc: '6.0 / 6.1', arch: 'Pascal', examples: 'GTX 1080 Ti, RTX-equivalent Quadro P6000, GP100', frameworks: 'CUDA 12.x supports sm_60+; still common in PyTorch wheels', status: 'legacy' },
+  { cc: '6.0 / 6.1', arch: 'Pascal', examples: 'GTX 1080 Ti, Quadro P6000 (sm_6.1); Quadro GP100 is sm_6.0', frameworks: 'CUDA 12.x supports sm_60+; newer toolkits may drop these targets — check release notes', status: 'legacy' },
   { cc: '7.0', arch: 'Volta', examples: 'Titan V, Quadro GV100', frameworks: 'CUDA 12.x supported; excellent FP64', status: 'supported' },
   { cc: '7.5', arch: 'Turing', examples: 'RTX 2080 Ti, Quadro RTX 6000, T1000', frameworks: 'Full modern framework support', status: 'supported' },
-  { cc: '8.0', arch: 'Ampere (datacenter)', examples: 'A100, Quadro GP100 sibling class', frameworks: 'BF16 + TF32; ideal for training', status: 'supported' },
+  { cc: '8.0', arch: 'Ampere (datacenter)', examples: 'A100, A30', frameworks: 'BF16 + TF32; ideal for training', status: 'supported' },
   { cc: '8.6', arch: 'Ampere (consumer)', examples: 'RTX 3060, RTX 3090, RTX A6000', frameworks: 'BF16 via tensor cores; full modern support', status: 'supported' },
   { cc: '8.9', arch: 'Ada Lovelace', examples: 'RTX 4090, RTX 6000 Ada', frameworks: 'FP8 tensor support; full modern support', status: 'supported' },
   { cc: '10.0 / 12.0', arch: 'Blackwell', examples: 'RTX 5090, RTX 5080', frameworks: 'FP4 + FP8; needs latest CUDA toolkit / wheels', status: 'supported' },
@@ -101,7 +114,7 @@ export const precisionMatrix = [
 
 export const dlssMatrix = [
   { feature: 'DLSS 1 (CNN super resolution)', rtx20: true, rtx30: false, rtx40: false, rtx50: false, quadro: 'Turing RTX only' },
-  { feature: 'DLSS 2 / 3 Super Resolution', rtx20: true, rtx30: true, rtx40: true, rtx50: true, quadro: 'App dependent' },
+  { feature: 'DLSS 2 / 3 / 4 Super Resolution', rtx20: true, rtx30: true, rtx40: true, rtx50: true, quadro: 'App dependent' },
   { feature: 'DLSS 3 Frame Generation', rtx20: false, rtx30: false, rtx40: true, rtx50: true, quadro: 'Select RTX cards' },
   { feature: 'DLSS 4 Multi Frame Generation (2–4×)', rtx20: false, rtx30: false, rtx40: false, rtx50: true, quadro: 'No' },
   { feature: 'DLSS 4.5 Super Resolution', rtx20: true, rtx30: true, rtx40: true, rtx50: true, quadro: 'App dependent' },
@@ -117,7 +130,7 @@ export const compatibilityNotes = [
   },
   {
     title: 'Driver branches are hardware-gated',
-    text: 'GeForce Game Ready / Studio drivers cover Turing and newer GeForce GPUs. Maxwell and Pascal sit on the 470.xx legacy branch, Kepler on 390.xx, and Fermi on 342.xx. Workstation cards use a separate NVIDIA RTX Enterprise branch with ISV certification.',
+    text: 'GeForce Game Ready / Studio drivers cover Turing and newer GeForce GPUs. Maxwell, Pascal and Volta left the current branch after 580.xx (security updates only to Oct 2028); Kepler sits on 390.xx and Fermi on 342.xx. Workstation cards use a separate NVIDIA RTX Enterprise branch with ISV certification.',
     icon: 'driver',
   },
   {
@@ -157,5 +170,5 @@ export const methodology = [
   'Gaming index is a curated relative raster-performance guide at 1440p Ultra, normalised so RTX 4090 = 100. It does not include DLSS frame generation.',
   'AI index is a curated relative-throughput guide normalised so RTX 5090 = 100. It weights tensor-core generation, FP16/BF16/FP8/FP4 support, raw FP32 throughput and VRAM capacity — it is not a single benchmark.',
   'Real-world FPS and training time depend on the game, engine, model, batch size, CPU, driver version and cooling. Use the indices for comparison, not as absolute predictions.',
-  'Driver and compatibility information reflects the state of NVIDIA branches in late 2026. Exact version numbers change frequently — follow the official links for the latest release.',
+  'Driver and compatibility information reflects the state of NVIDIA branches in late 2026: GRD support for Maxwell, Pascal and Volta ended after branch 580, with security updates scheduled through October 2028. Exact version numbers change frequently — follow the official links for the latest release.',
 ]

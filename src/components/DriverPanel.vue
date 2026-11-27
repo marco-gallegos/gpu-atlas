@@ -1,6 +1,7 @@
 <script setup>
 import {
   driverBranches,
+  enterpriseBranchHistory,
   supportTimeline,
   computeCapability,
   precisionMatrix,
@@ -49,6 +50,25 @@ const iconMap = { rt: '◎', driver: '⚙', cuda: '▦', vram: '▤', power: '�
           </tbody>
         </table>
       </div>
+    </div>
+
+    <div class="data-section">
+      <h3>NVIDIA RTX Enterprise production branches (2026)</h3>
+      <div class="data-table">
+        <table>
+          <thead><tr><th>Branch</th><th>Update</th><th>Version</th><th>Released</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr v-for="row in enterpriseBranchHistory" :key="row.branch + row.update">
+              <td class="mono" style="color: var(--text)">{{ row.branch }}</td>
+              <td class="mono muted">{{ row.update }}</td>
+              <td class="mono">{{ row.version }}</td>
+              <td class="mono muted">{{ row.released }}</td>
+              <td><a :href="row.url" target="_blank" rel="noopener">NVIDIA ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="dim" style="font-size: 12px; margin-top: 8px">Point releases change regularly. Game Ready and Studio versions are published dynamically on their download pages; use the branch cards above for the current build.</p>
     </div>
 
     <div class="data-section">
