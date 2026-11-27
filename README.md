@@ -28,15 +28,16 @@ These are comparative guides, not measured FPS or benchmark results. Real-world 
 - NVIDIA CUDA GPUs table, CUDA release notes and driver documentation
 - TechPowerUp GPU database (relative performance cross-check)
 
-Driver and compatibility information reflects NVIDIA branches in late 2026; exact version numbers change frequently, so the app links to official download pages. Maxwell, Pascal and Volta left the current Game Ready branch after 580.xx, with security updates scheduled through October 2028. Enterprise production branches (R535/R570/R580/R595/R620) are listed with the point releases observed in 2026.
+Driver and compatibility information is a dated 2026-11-27 snapshot; exact version numbers change frequently, so the app links to official download pages. Fermi ends at R390, Kepler at R470, and Maxwell/Pascal/Volta at R580 (security updates through October 2028). Enterprise branches (R535/R570/R580/R595/R620), data center NFB/PB/LTSB lifecycles, CUDA minimums, precision support and framework requirements are included. Every branch, version, lifecycle date and compatibility row carries source IDs that resolve to URLs, publisher dates, source types and confidence ratings.
 
 ## Dataset files
 
 The Vue modules are the source of truth:
 
-- `src/data/gpus.js` — 88 GPU records with specifications, relative indices and per-card source links.
-- `src/data/drivers.js` — driver branches, lifecycle, compute capability, precision/DLSS matrices and references.
-- `src/data/gpu-atlas.json` — standalone JSON export of the same dataset for non-Vue consumers.
+- `src/data/gpus.js` — 88 GPU records with specifications, relative indices, derived per-card driver mappings and source links.
+- `src/data/drivers.js` — driver branches, lifecycle, compute capability, precision/DLSS/API/framework matrices and references.
+- `src/data/driverSources.js` — provenance registry (URL, source type, publisher date, confidence) for every driver fact.
+- `src/data/gpu-atlas.json` — standalone JSON export of the same dataset for non-Vue consumers. Regenerate with `npm run export:data`.
 
 ## Local development
 

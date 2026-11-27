@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
-import { formatNumber, OFFICIAL, WIKI, DRIVER_LINKS } from '../data/gpus'
+import { formatNumber, OFFICIAL, WIKI, DRIVER_LINKS, gpuDriverSources } from '../data/gpus'
+import { sourceLink } from '../data/driverSources.js'
 
 const props = defineProps({ gpu: { type: Object, required: true } })
 const emit = defineEmits(['close'])
@@ -42,12 +43,13 @@ const specs = computed(() => [
   ['NVLink', props.gpu.nvlink ? 'Yes' : 'No'],
 ])
 
-const driverUrl = computed(() =>
-  props.gpu.driverStatus === 'legacy' ? DRIVER_LINKS.legacy
-    : props.gpu.driverStatus === 'enterprise' ? DRIVER_LINKS.enterprise
-    : props.gpu.family.includes('Workstation') ? DRIVER_LINKS.enterprise
-    : DRIVER_LINKS.gameReady,
-)
+const driverUrl = computed(() => {
+  if (props.gpu.links?.driver) return props.gpu.links.driver
+  if (['legacy', 'discontinued'].includes(props.gpu.driverStatus)) return DRIVER_LINKS.legacy
+  if (props.gpu.driverStatus === 'enterprise' || props.gpu.family.includes('Workstation')) return DRIVER_LINKS.enterprise
+  return DRIVER_LINKS.gameReady
+})
+const driverSourceLinks = computed(() => gpuDriverSources(props.gpu))
 </script>
 
 <template>
@@ -96,8 +98,13 @@ const driverUrl = computed(() =>
       <div class="section-title">Driver &amp; compatibility</div>
       <div class="note-box">
         <strong>{{ gpu.driverLabel }}</strong><br />
+        <span class="mono">{{ gpu.driverBranch }} · {{ gpu.driverVersion }}</span>
+        <span v-if="gpu.driverDate && gpu.driverDate !== '—'" class="dim"> ({{ gpu.driverDate }})</span><br />
         Compute capability {{ gpu.cc }} · {{ gpu.rayTracing ? 'Hardware ray tracing: Yes' : 'Hardware ray tracing: No' }}
         <span v-if="gpu.ecc"> · ECC VRAM</span><span v-if="gpu.nvlink"> · NVLink</span>
+        <div v-if="driverSourceLinks.length" class="source-links" style="margin-top: 8px">
+          <a v-for="source in driverSourceLinks" :key="source.id" :href="sourceLink(source)" target="_blank" rel="noopener" :title="`${source.type} · ${source.date} · ${source.confidence}`">{{ source.short }} ↗</a>
+        </div>
       </div>
 
       <template v-if="gpu.use.length">

@@ -37,14 +37,13 @@ function familyClass(family) {
 
 function driverClass(gpu) {
   if (gpu.driverStatus === 'enterprise') return 'badge-enterprise'
+  if (gpu.driverStatus === 'discontinued') return 'badge-discontinued'
   if (gpu.driverStatus === 'legacy') return 'badge-legacy'
   return 'badge-current'
 }
 
 function shortDriver(gpu) {
-  if (gpu.driverStatus === 'enterprise') return 'Enterprise'
-  if (gpu.driverStatus === 'legacy') return gpu.driverBranch.replace(/\s*\(.*\)/, '')
-  return 'Current'
+  return gpu.driverShort || (gpu.driverStatus === 'enterprise' ? 'Enterprise' : 'Current')
 }
 
 function sortIcon(key) {
@@ -104,7 +103,9 @@ const maxAi = computed(() => Math.max(...props.gpus.map(g => g.ai || 0), 1))
           <td class="mono">{{ gpu.boost ? gpu.boost + ' MHz' : '—' }}</td>
           <td class="mono">{{ gpu.tdp ? gpu.tdp + ' W' : '—' }}</td>
           <td class="mono">{{ gpu.cc }}</td>
-          <td><span class="badge" :class="driverClass(gpu)">{{ shortDriver(gpu) }}</span></td>
+          <td :title="`${gpu.driverLabel} · ${gpu.driverVersion} (${gpu.driverDate})`">
+            <span class="badge" :class="driverClass(gpu)">{{ shortDriver(gpu) }}</span>
+          </td>
         </tr>
       </tbody>
     </table>

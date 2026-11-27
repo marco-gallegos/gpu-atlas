@@ -1,8 +1,8 @@
 <script setup>
-import { referenceLinks, methodology } from '../data/drivers'
+import { datasetVersion, referenceLinks, methodology, driverSources, sourceLink } from '../data/drivers'
 import { OFFICIAL, WIKI } from '../data/gpus'
 
-const groups = ['Drivers', 'Development', 'Technologies']
+const groups = ['Drivers', 'Lifecycle', 'Development', 'Technologies']
 const officialSeries = [
   { label: 'GTX 400 series', url: OFFICIAL.gtx400 },
   { label: 'GTX 500 series', url: OFFICIAL.gtx500 },
@@ -38,7 +38,7 @@ const wikiPages = [
   <div>
     <div class="page-intro">
       <h2>References &amp; methodology</h2>
-      <p>Every card in the atlas links back to an official NVIDIA product page and a published specification table. Here's how the comparison scores were built and where to verify the raw numbers.</p>
+      <p>Every card in the atlas links back to an official NVIDIA product page and a published specification table. Driver facts are a {{ datasetVersion }} snapshot; the source registry below records the type, date and confidence of every claim.</p>
     </div>
 
     <div class="data-section">
@@ -57,6 +57,25 @@ const wikiPages = [
           <strong>{{ link.title }}</strong>
           <span class="desc">{{ link.desc }}</span>
         </a>
+      </div>
+    </div>
+
+    <div class="data-section">
+      <h3>Driver dataset source registry</h3>
+      <div class="data-table">
+        <table>
+          <thead><tr><th>ID</th><th>Source</th><th>Type</th><th>Published</th><th>Confidence</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr v-for="source in driverSources" :key="source.id">
+              <td class="mono muted">{{ source.id }}</td>
+              <td><a :href="sourceLink(source)" target="_blank" rel="noopener">{{ source.short }} ↗</a></td>
+              <td>{{ source.type }}</td>
+              <td class="mono muted">{{ source.date || '—' }}</td>
+              <td><span class="status-pill" :class="source.confidence === 'high' ? 'supported' : source.confidence === 'medium' ? 'legacy' : 'discontinued'">{{ source.confidence }}</span></td>
+              <td class="muted">{{ source.note || '—' }}</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
