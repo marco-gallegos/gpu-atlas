@@ -2,6 +2,8 @@
 import {
   datasetVersion,
   driverBranches,
+  linuxUbuntuDrivers,
+  linuxUbuntuSteps,
   currentReleases,
   enterpriseBranchHistory,
   branchHistory,
@@ -25,6 +27,7 @@ import {
 } from '../data/drivers'
 
 const iconMap = { rt: '◎', driver: '⚙', cuda: '▦', vram: '▤', power: '⚡' }
+const linuxAlertSources = sourcesFor({ sources: ['legacyLinux3142', 'nvLinux580Readme', 'ubuntuPkg580'] })
 
 function sourceTitle(source) {
   return [source.type, source.date !== '—' ? `Published ${source.date}` : '', source.note]
@@ -42,6 +45,41 @@ function sourceTitle(source) {
         where each claim came from. Snapshot: <strong>{{ datasetVersion }}</strong> — exact
         point releases change constantly, so follow the official links for the latest build.
       </p>
+    </div>
+
+    <div class="linux-alert">
+      <h3>Ubuntu / Linux: newest is not always supported</h3>
+      <p>
+        <strong>Quadro P620 example:</strong> GP107 is Pascal (compute capability 6.1). NVIDIA states that Linux
+        <strong>580.* is the last driver series for Pascal</strong>, so a newer Ubuntu package such as 590, 595,
+        610, 615 or 620 will not drive it. Pin to the 580 legacy branch instead of chasing the latest version.
+      </p>
+      <ol class="linux-steps">
+        <li v-for="step in linuxUbuntuSteps" :key="step.title">
+          <strong>{{ step.title }}:</strong> {{ step.text }}
+          <code v-if="step.cmd">{{ step.cmd }}</code>
+        </li>
+      </ol>
+      <div class="source-links">
+        <a v-for="s in linuxAlertSources" :key="s.id" :href="s.url" target="_blank" rel="noopener" :title="sourceTitle(s)">{{ s.short }} ↗</a>
+      </div>
+    </div>
+
+    <div class="section-title">Ubuntu / Linux driver tracks</div>
+    <div class="card-grid">
+      <a v-for="track in linuxUbuntuDrivers" :key="track.id" class="info-card" :href="track.url" target="_blank" rel="noopener" style="color: inherit">
+        <div class="card-icon" :class="track.color">⚙</div>
+        <h3>{{ track.name }}</h3>
+        <span class="badge" :class="`badge-${track.badgeTone}`">{{ track.badge }}</span>
+        <p style="margin-top: 10px">{{ track.focus }}</p>
+        <p><strong style="color: var(--text-muted)">Current:</strong> {{ track.current }} <span class="dim">({{ track.currentDate }})</span></p>
+        <p><strong style="color: var(--text-muted)">Audience:</strong> {{ track.audience }}</p>
+        <p><strong style="color: var(--text-muted)">Lifecycle:</strong> {{ track.lifecycle }}</p>
+        <ul><li v-for="p in track.pros" :key="p">✓ {{ p }}</li></ul>
+        <div class="source-links" @click.stop>
+          <a v-for="s in sourcesFor(track)" :key="s.id" :href="s.url" target="_blank" rel="noopener" :title="sourceTitle(s)">{{ s.short }} ↗</a>
+        </div>
+      </a>
     </div>
 
     <div class="section-title">Driver branches at a glance</div>

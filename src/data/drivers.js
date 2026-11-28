@@ -152,6 +152,110 @@ export const driverBranches = [
   },
 ]
 
+/**
+ * Linux / Ubuntu guidance. The headline case is Pascal workstation cards such
+ * as the Quadro P620: NVIDIA ends Linux Pascal support at 580.*, so a "latest"
+ * Ubuntu package (590/595/610/615/620) cannot drive GP107 hardware.
+ */
+export const linuxUbuntuDrivers = [
+  {
+    id: 'ubuntuCurrent',
+    name: 'Current Ubuntu NVIDIA packages',
+    short: 'Ubuntu current',
+    badge: 'Ubuntu · Default',
+    badgeTone: 'current',
+    color: 'green',
+    audience: 'Ubuntu desktop users with Turing and newer NVIDIA GPUs',
+    cadence: 'Ubuntu archive updates when Canonical packages a new NVIDIA branch.',
+    focus: 'Default apt / ubuntu-drivers / Additional Drivers path. Not compatible with Pascal Quadro.',
+    current: 'nvidia-driver-590 / 595 / 610 / 615 offered by apt',
+    currentDate: '2026-11-27',
+    versions: 'Upstream Linux archive is at 620.73.04; Ubuntu also lists older -470 and -570 packages.',
+    lifecycle: 'Pascal is not covered by these branches; Linux Pascal support ends at 580.*.',
+    pros: ['Signed prebuilt modules', 'Secure Boot-friendly', 'Best for Turing and newer'],
+    cons: ['No Quadro P620 support', 'Newer branch cannot be forced onto GP107'],
+    url: 'https://documentation.ubuntu.com/desktop/en/latest/how-to/graphics/install-nvidia-drivers/',
+    ...prov(
+      ['ubuntuInstall', 'ubuntuPkg580', 'legacyLinux3142', 'nvLinuxLatestTxt'],
+      'high',
+      'Snapshot: newest upstream Linux branch is 620.73.04; Ubuntu lists newer branches, but NVIDIA ends Linux Pascal at 580.*.'
+    ),
+  },
+  {
+    id: 'ubuntu580Legacy',
+    name: 'Ubuntu 580 legacy driver for Pascal Quadro',
+    short: 'Ubuntu R580',
+    badge: 'Ubuntu · Pascal legacy',
+    badgeTone: 'legacy',
+    color: 'amber',
+    audience: 'Quadro P620 / P2000 / P4000 and other Maxwell, Pascal and Volta workstation GPUs',
+    cadence: 'Fixed legacy branch; 580.178.04 packaged for jammy/noble/resolute at snapshot.',
+    focus: 'Pin to nvidia-driver-580; purge conflicting NVIDIA packages first; do not mix .run and apt installs.',
+    current: 'nvidia-driver-580 · 580.178.04-0ubuntu0.24.04.1 (noble)',
+    currentDate: '2026-11-27',
+    versions: 'Upstream R580 archive: 580.196.07 (2026-10-07); P620 device IDs 1CB6 / 1CBD.',
+    lifecycle: 'Last Linux branch for GPxxx Pascal per NVIDIA ID 3142; kernel/X-server and critical fixes only.',
+    pros: ['Only supported Linux branch for P620', 'Available from Ubuntu archive', 'Works with Secure Boot signed modules'],
+    cons: ['No new features', 'Ubuntu package lags upstream point release', 'Will transition when the branch retires'],
+    url: 'https://packages.ubuntu.com/noble/nvidia-driver-580',
+    ...prov(
+      ['ubuntuPkg580', 'legacyLinux3142', 'legacyQuadroMpv', 'nvLinux580Readme', 'cudaInstallLinux', 'ubuntuInstall'],
+      'high',
+      'Ubuntu package is 580.178.04; NVIDIA README confirms P620 in 580.196.07; CUDA guide recommends distro packages and removing conflicting installs.'
+    ),
+  },
+  {
+    id: 'ubuntuDkmsSecureBoot',
+    name: 'Ubuntu DKMS / Secure Boot recovery',
+    short: 'Ubuntu DKMS/MOK',
+    badge: 'Ubuntu · Recovery',
+    badgeTone: 'discontinued',
+    color: 'red',
+    audience: 'Custom kernels or systems where prebuilt 580 modules are unavailable',
+    cadence: 'Only when needed; rebuilds against the running kernel.',
+    focus: 'Install linux-headers plus nvidia-dkms-580, enroll MOK, purge old branches first and avoid third-party .run installers.',
+    current: 'sudo ubuntu-drivers install --include-dkms',
+    currentDate: '2026-11-27',
+    versions: 'Canonical warning: DKMS modules are not signed with Canonical’s key and do not support Secure Boot without own-key enrollment.',
+    lifecycle: 'Fallback path, not default; use prebuilt signed modules when available.',
+    pros: ['Works on custom kernels', 'Can recover from version mismatch'],
+    cons: ['MOK enrollment required', 'Can break Secure Boot', 'More maintenance after kernel upgrades'],
+    url: 'https://documentation.ubuntu.com/desktop/en/latest/how-to/graphics/build-your-own-nvidia-modules-using-the-dkms-package/',
+    ...prov(
+      ['ubuntuDkms', 'ubuntuTroubleshoot', 'ubuntuInstall', 'nvLinux580CommonProblems'],
+      'high',
+      'Troubleshoot doc covers API mismatch and nouveau blacklisting; NVIDIA README warns about unsigned kernel modules with UEFI Secure Boot.'
+    ),
+  },
+]
+
+export const linuxUbuntuSteps = [
+  {
+    title: 'Pin the last supported branch',
+    text: 'Use Ubuntu packages / ubuntu-drivers rather than an NVIDIA .run installer. For a P620 or any Pascal workstation card, request branch 580.',
+    cmd: 'sudo ubuntu-drivers install nvidia:580',
+    ...prov(['ubuntuInstall', 'ubuntuPkg580', 'legacyLinux3142']),
+  },
+  {
+    title: 'Purge a conflicting newer branch',
+    text: 'If 590/595/610/615 is already installed, remove that branch before switching. Replace 615 with the branch actually installed; Canonical documents the same purge pattern.',
+    cmd: "sudo apt --purge remove '*nvidia*615*'",
+    ...prov(['ubuntuInstall', 'ubuntuDkms', 'cudaInstallLinux']),
+  },
+  {
+    title: 'Custom-kernel fallback only',
+    text: 'When prebuilt signed 580 modules are unavailable, install DKMS headers and enroll the MOK at reboot. Canonical does not recommend DKMS on standard kernels.',
+    cmd: 'sudo apt install nvidia-dkms-580 linux-headers-$(uname -r)',
+    ...prov(['ubuntuDkms', 'nvLinux580CommonProblems']),
+  },
+  {
+    title: 'Verify after reboot',
+    text: 'Confirm the GPU appears on driver 580.x. If NVML reports a driver/library version mismatch, reboot to load the new kernel module.',
+    cmd: 'nvidia-smi',
+    ...prov(['ubuntuTroubleshoot', 'nvLinux580Readme']),
+  },
+]
+
 export const currentReleases = [
   { track: 'GeForce Game Ready / Studio', version: '621.40 WHQL', date: '2026-11-23', note: 'Warhammer 40,000: Dawn of War 4 GRD article.', ...prov(['grd62140']) },
   { track: 'GeForce Hotfix', version: '621.35', date: '2026-11-24', note: 'nvlog.nvlgstg excessive-write fix.', ...prov(['hotfix62135']) },
@@ -396,6 +500,11 @@ export const compatibilityNotes = [
     icon: 'driver',
   },
   {
+    title: 'Linux / Ubuntu: Pascal Quadro needs the 580 legacy branch',
+    text: 'NVIDIA says Linux 580.* is the last series for Maxwell, Pascal and Volta. On Ubuntu, install nvidia-driver-580 (or nvidia-dkms-580 with MOK enrollment) and purge newer NVIDIA metapackages first. The newest branches cannot drive a Quadro P620 / GP107 card; do not mix NVIDIA .run installers with apt packages.',
+    icon: 'driver',
+  },
+  {
     title: 'CUDA compute capability decides AI framework support',
     text: 'PyTorch and TensorFlow wheels are compiled for specific compute capabilities (sm_XX). CUDA 13.x needs driver ≥ 580, 12.x ≥ 525, and 11.x ≥ 450. Always check the CUDA Programming Guide and the PyTorch wheel you actually installed.',
     icon: 'cuda',
@@ -423,7 +532,12 @@ export const referenceLinks = [
   { title: 'Data center driver lifecycle', desc: 'NFB / PB / LTSB definitions', url: sourceLink(sourceById.dcLifecycle), group: 'Lifecycle' },
   { title: 'Data center driver / CUDA matrix', desc: 'Branch EOL dates and CUDA support', url: sourceLink(sourceById.dcMatrix), group: 'Lifecycle' },
   { title: 'Maxwell / Pascal / Volta support plan', desc: 'R580 cutover and security window', url: sourceLink(sourceById.legacyMaxwellPascalVolta), group: 'Lifecycle' },
-  { title: 'Linux legacy GPU support plan', desc: 'Final Linux branch versions', url: sourceLink(sourceById.legacyLinux3142), group: 'Lifecycle' },
+  { title: 'Linux legacy GPU support plan', desc: '580.* is the final Linux Pascal branch', url: sourceLink(sourceById.legacyLinux3142), group: 'Lifecycle' },
+  { title: 'Quadro M/P/V support plan', desc: 'R580 is the final RTX Enterprise branch for Pascal Quadro', url: sourceLink(sourceById.legacyQuadroMpv), group: 'Lifecycle' },
+  { title: 'Ubuntu install NVIDIA drivers', desc: 'Canonical apt / ubuntu-drivers guidance', url: sourceLink(sourceById.ubuntuInstall), group: 'Linux' },
+  { title: 'Ubuntu nvidia-driver-580', desc: 'Legacy Pascal package in the Ubuntu archive', url: sourceLink(sourceById.ubuntuPkg580), group: 'Linux' },
+  { title: 'Ubuntu DKMS / Secure Boot', desc: 'MOK, custom kernels and purge commands', url: sourceLink(sourceById.ubuntuDkms), group: 'Linux' },
+  { title: 'Linux 580.196.07 supported chips', desc: 'NVIDIA README listing Quadro P620', url: sourceLink(sourceById.nvLinux580Readme), group: 'Linux' },
   { title: 'CUDA GPUs list', desc: 'Official compute capability table', url: DRIVER_LINKS.cudaGpus, group: 'Development' },
   { title: 'CUDA 13.5 release notes', desc: 'Driver minimums and branch mapping', url: sourceLink(sourceById.cuda135), group: 'Development' },
   { title: 'CUDA Programming Guide', desc: 'Compute capability and tensor dtype rules', url: sourceLink(sourceById.cudaProgrammingGuide), group: 'Development' },
@@ -440,7 +554,7 @@ export const referenceLinks = [
 export const methodology = [
   'Driver facts are a dated snapshot (2026-11-27), not an evergreen claim. Exact point releases change frequently; follow the official links for the latest release.',
   'Every branch, lifecycle date and compatibility row carries source IDs resolved in driverSources.js, including source type, publisher date where available, and a confidence rating.',
-  'Official NVIDIA docs, news, support articles and the GeForce driver lookup API are primary sources. Wayback snapshots are used only where custhelp pages are no longer directly reachable.',
+  'Official NVIDIA docs, news, support articles, Linux driver README files and the GeForce driver lookup API are primary sources. Canonical package / documentation pages are primary sources for Ubuntu guidance. Wayback snapshots are used only where custhelp pages are no longer directly reachable.',
   'Third-party pages are used only to corroborate dynamic NVIDIA product pages (notably per-SKU NVLink availability) and are marked medium confidence.',
   'Hardware specifications were cross-checked against NVIDIA product pages and published specification tables (see per-card source links).',
   'Gaming index is a curated relative raster-performance guide at 1440p Ultra, normalised so RTX 4090 = 100. It does not include DLSS frame generation.',

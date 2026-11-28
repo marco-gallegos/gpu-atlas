@@ -102,6 +102,7 @@ const driverSourceLinks = computed(() => gpuDriverSources(props.gpu))
         <span v-if="gpu.driverDate && gpu.driverDate !== '—'" class="dim"> ({{ gpu.driverDate }})</span><br />
         Compute capability {{ gpu.cc }} · {{ gpu.rayTracing ? 'Hardware ray tracing: Yes' : 'Hardware ray tracing: No' }}
         <span v-if="gpu.ecc"> · ECC VRAM</span><span v-if="gpu.nvlink"> · NVLink</span>
+        <div v-if="gpu.linuxDriverNote" class="linux-detail-note"><strong>Ubuntu / Linux:</strong> {{ gpu.linuxDriverNote }}</div>
         <div v-if="driverSourceLinks.length" class="source-links" style="margin-top: 8px">
           <a v-for="source in driverSourceLinks" :key="source.id" :href="sourceLink(source)" target="_blank" rel="noopener" :title="`${source.type} · ${source.date} · ${source.confidence}`">{{ source.short }} ↗</a>
         </div>

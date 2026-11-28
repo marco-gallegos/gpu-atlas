@@ -6,12 +6,12 @@ An interactive Vue 3 comparison app for NVIDIA **GeForce GTX**, **Quadro / NVIDI
 
 ## Features
 
-- **88 GPUs** indexed across 22 generations and 10 architectures: Fermi, Kepler, Maxwell, Pascal, Tesla, Volta, Turing, Ampere, Ada Lovelace and Blackwell.
+- **89 GPUs** indexed across 22 generations and 10 architectures: Fermi, Kepler, Maxwell, Pascal, Tesla, Volta, Turing, Ampere, Ada Lovelace and Blackwell.
 - **Search & filters** by model name, family, generation, architecture, compute capability or intended use.
 - **Sortable comparison table** with gaming and AI index bars, CUDA cores, VRAM, bandwidth, clocks, TDP, compute capability and driver status.
 - **GPU detail view** with full specifications, DLSS support, driver branch, compatibility notes and official/reference links.
-- **Side-by-side comparison** of up to 6 cards, highlighting the best values.
-- **Drivers & Compatibility** section covering Game Ready, Studio, RTX Enterprise and Legacy branches; support timeline; CUDA compute capability; precision matrix (FP32/FP16/BF16/FP8/FP4); and DLSS feature support.
+- **Side-by-side comparison** of up to 6 cards, highlighting the best values, with an **Auto / Thin / Horizontal / Full** layout selector. Auto switches to the compact thin table on small landscape screens; Horizontal puts one GPU per row; Full preserves the detailed desktop table.
+- **Drivers & Compatibility** section covering Game Ready, Studio, RTX Enterprise and Legacy branches; Ubuntu / Linux guidance (including the Quadro P620 Pascal → 580 branch cutover); support timeline; CUDA compute capability; precision matrix (FP32/FP16/BF16/FP8/FP4); and DLSS feature support.
 - **References & methodology** with official NVIDIA product pages, specification tables, driver downloads and AI framework setup guides.
 
 ## Scoring methodology
@@ -28,13 +28,13 @@ These are comparative guides, not measured FPS or benchmark results. Real-world 
 - NVIDIA CUDA GPUs table, CUDA release notes and driver documentation
 - TechPowerUp GPU database (relative performance cross-check)
 
-Driver and compatibility information is a dated 2026-11-27 snapshot; exact version numbers change frequently, so the app links to official download pages. Fermi ends at R390, Kepler at R470, and Maxwell/Pascal/Volta at R580 (security updates through October 2028). Enterprise branches (R535/R570/R580/R595/R620), data center NFB/PB/LTSB lifecycles, CUDA minimums, precision support and framework requirements are included. Every branch, version, lifecycle date and compatibility row carries source IDs that resolve to URLs, publisher dates, source types and confidence ratings.
+Driver and compatibility information is a dated 2026-11-27 snapshot; exact version numbers change frequently, so the app links to official download pages. Fermi ends at R390, Kepler at R470, and Maxwell/Pascal/Volta at R580 (security updates through October 2028). On Linux, 580.* is the last Maxwell/Pascal/Volta series, so Ubuntu users with a Pascal workstation card such as the Quadro P620 should pin `nvidia-driver-580` rather than install a newer branch. Enterprise branches (R535/R570/R580/R595/R620), data center NFB/PB/LTSB lifecycles, CUDA minimums, precision support and framework requirements are included. Every branch, version, lifecycle date and compatibility row carries source IDs that resolve to URLs, publisher dates, source types and confidence ratings.
 
 ## Dataset files
 
 The Vue modules are the source of truth:
 
-- `src/data/gpus.js` — 88 GPU records with specifications, relative indices, derived per-card driver mappings and source links.
+- `src/data/gpus.js` — 89 GPU records with specifications, relative indices, derived per-card driver mappings (including Linux notes for legacy cards) and source links.
 - `src/data/drivers.js` — driver branches, lifecycle, compute capability, precision/DLSS/API/framework matrices and references.
 - `src/data/driverSources.js` — provenance registry (URL, source type, publisher date, confidence) for every driver fact.
 - `src/data/gpu-atlas.json` — standalone JSON export of the same dataset for non-Vue consumers. Regenerate with `npm run export:data`.

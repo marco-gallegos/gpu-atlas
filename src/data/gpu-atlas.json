@@ -1,8 +1,8 @@
 {
   "name": "GPU Atlas",
   "description": "NVIDIA GeForce GTX / RTX and Quadro / RTX workstation comparison dataset",
-  "generated": "2026-11-27T22:42:27.207Z",
-  "gpuCount": 88,
+  "generated": "2026-11-28T02:49:43.458Z",
+  "gpuCount": 89,
   "DRIVER_LINKS": {
     "gameReady": "https://www.nvidia.com/en-us/geforce/drivers/",
     "studio": "https://www.nvidia.com/en-us/studio/download/",
@@ -158,6 +158,7 @@
         "Official documentation"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "Retro gaming",
         "CUDA 2.x legacy apps"
@@ -230,6 +231,7 @@
         "Official documentation"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "Retro gaming"
       ],
@@ -301,6 +303,7 @@
         "Official documentation"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "Retro gaming",
         "Dual-GPU experiments"
@@ -373,6 +376,7 @@
         "Official NVIDIA driver lookup API"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "Retro gaming",
         "Legacy CUDA"
@@ -445,6 +449,7 @@
         "Official NVIDIA driver lookup API"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "Retro gaming"
       ],
@@ -516,6 +521,7 @@
         "Official NVIDIA driver lookup API"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "Retro gaming",
         "CUDA 3.5 legacy apps"
@@ -588,6 +594,7 @@
         "Official NVIDIA driver lookup API"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "GPU compute (legacy)",
         "FP64 workloads"
@@ -651,13 +658,15 @@
       "driverStatus": "legacy",
       "driverSourceIds": [
         "legacyMaxwellPascalVolta",
-        "driver58180"
+        "driver58180",
+        "legacyLinux3142"
       ],
       "driverSourceTypes": [
         "Official NVIDIA page via Internet Archive",
         "Official NVIDIA driver lookup API"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: 580.* is the last Maxwell/Pascal/Volta driver series; use nvidia-driver-580.",
       "use": [
         "Light gaming",
         "HTPC"
@@ -721,13 +730,15 @@
       "driverStatus": "legacy",
       "driverSourceIds": [
         "legacyMaxwellPascalVolta",
-        "driver58180"
+        "driver58180",
+        "legacyLinux3142"
       ],
       "driverSourceTypes": [
         "Official NVIDIA page via Internet Archive",
         "Official NVIDIA driver lookup API"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: 580.* is the last Maxwell/Pascal/Volta driver series; use nvidia-driver-580.",
       "use": [
         "1080p gaming"
       ],
@@ -790,13 +801,15 @@
       "driverStatus": "legacy",
       "driverSourceIds": [
         "legacyMaxwellPascalVolta",
-        "driver58180"
+        "driver58180",
+        "legacyLinux3142"
       ],
       "driverSourceTypes": [
         "Official NVIDIA page via Internet Archive",
         "Official NVIDIA driver lookup API"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: 580.* is the last Maxwell/Pascal/Volta driver series; use nvidia-driver-580.",
       "use": [
         "1080p gaming"
       ],
@@ -859,13 +872,15 @@
       "driverStatus": "legacy",
       "driverSourceIds": [
         "legacyMaxwellPascalVolta",
-        "driver58180"
+        "driver58180",
+        "legacyLinux3142"
       ],
       "driverSourceTypes": [
         "Official NVIDIA page via Internet Archive",
         "Official NVIDIA driver lookup API"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: 580.* is the last Maxwell/Pascal/Volta driver series; use nvidia-driver-580.",
       "use": [
         "1440p gaming (retro)",
         "CUDA 5.x"
@@ -929,13 +944,15 @@
       "driverStatus": "legacy",
       "driverSourceIds": [
         "legacyMaxwellPascalVolta",
-        "driver58180"
+        "driver58180",
+        "legacyLinux3142"
       ],
       "driverSourceTypes": [
         "Official NVIDIA page via Internet Archive",
         "Official NVIDIA driver lookup API"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: 580.* is the last Maxwell/Pascal/Volta driver series; use nvidia-driver-580.",
       "use": [
         "Early deep learning",
         "Large VRAM (2015)"
@@ -999,13 +1016,15 @@
       "driverStatus": "legacy",
       "driverSourceIds": [
         "legacyMaxwellPascalVolta",
-        "driver58180"
+        "driver58180",
+        "legacyLinux3142"
       ],
       "driverSourceTypes": [
         "Official NVIDIA page via Internet Archive",
         "Official NVIDIA driver lookup API"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: 580.* is the last Maxwell/Pascal/Volta driver series; use nvidia-driver-580.",
       "use": [
         "1080p esports"
       ],
@@ -1068,13 +1087,15 @@
       "driverStatus": "legacy",
       "driverSourceIds": [
         "legacyMaxwellPascalVolta",
-        "driver58180"
+        "driver58180",
+        "legacyLinux3142"
       ],
       "driverSourceTypes": [
         "Official NVIDIA page via Internet Archive",
         "Official NVIDIA driver lookup API"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: 580.* is the last Maxwell/Pascal/Volta driver series; use nvidia-driver-580.",
       "use": [
         "1080p esports"
       ],
@@ -1137,13 +1158,15 @@
       "driverStatus": "legacy",
       "driverSourceIds": [
         "legacyMaxwellPascalVolta",
-        "driver58180"
+        "driver58180",
+        "legacyLinux3142"
       ],
       "driverSourceTypes": [
         "Official NVIDIA page via Internet Archive",
         "Official NVIDIA driver lookup API"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: 580.* is the last Maxwell/Pascal/Volta driver series; use nvidia-driver-580.",
       "use": [
         "1080p gaming"
       ],
@@ -1206,13 +1229,15 @@
       "driverStatus": "legacy",
       "driverSourceIds": [
         "legacyMaxwellPascalVolta",
-        "driver58180"
+        "driver58180",
+        "legacyLinux3142"
       ],
       "driverSourceTypes": [
         "Official NVIDIA page via Internet Archive",
         "Official NVIDIA driver lookup API"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: 580.* is the last Maxwell/Pascal/Volta driver series; use nvidia-driver-580.",
       "use": [
         "1440p gaming"
       ],
@@ -1275,13 +1300,15 @@
       "driverStatus": "legacy",
       "driverSourceIds": [
         "legacyMaxwellPascalVolta",
-        "driver58180"
+        "driver58180",
+        "legacyLinux3142"
       ],
       "driverSourceTypes": [
         "Official NVIDIA page via Internet Archive",
         "Official NVIDIA driver lookup API"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: 580.* is the last Maxwell/Pascal/Volta driver series; use nvidia-driver-580.",
       "use": [
         "1440p gaming"
       ],
@@ -1344,13 +1371,15 @@
       "driverStatus": "legacy",
       "driverSourceIds": [
         "legacyMaxwellPascalVolta",
-        "driver58180"
+        "driver58180",
+        "legacyLinux3142"
       ],
       "driverSourceTypes": [
         "Official NVIDIA page via Internet Archive",
         "Official NVIDIA driver lookup API"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: 580.* is the last Maxwell/Pascal/Volta driver series; use nvidia-driver-580.",
       "use": [
         "1440p gaming",
         "CUDA 6.1"
@@ -1414,13 +1443,15 @@
       "driverStatus": "legacy",
       "driverSourceIds": [
         "legacyMaxwellPascalVolta",
-        "driver58180"
+        "driver58180",
+        "legacyLinux3142"
       ],
       "driverSourceTypes": [
         "Official NVIDIA page via Internet Archive",
         "Official NVIDIA driver lookup API"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: 580.* is the last Maxwell/Pascal/Volta driver series; use nvidia-driver-580.",
       "use": [
         "4K gaming (retro)",
         "CUDA 6.1"
@@ -1484,13 +1515,15 @@
       "driverStatus": "legacy",
       "driverSourceIds": [
         "legacyMaxwellPascalVolta",
-        "driver58180"
+        "driver58180",
+        "legacyLinux3142"
       ],
       "driverSourceTypes": [
         "Official NVIDIA page via Internet Archive",
         "Official NVIDIA driver lookup API"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: 580.* is the last Maxwell/Pascal/Volta driver series; use nvidia-driver-580.",
       "use": [
         "Deep learning (legacy)",
         "4K gaming"
@@ -1561,6 +1594,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1080p esports",
         "Low-power builds"
@@ -1631,6 +1665,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1080p gaming"
       ],
@@ -1700,6 +1735,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1080p gaming"
       ],
@@ -1769,6 +1805,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1080p gaming"
       ],
@@ -1838,6 +1875,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1080p / 1440p gaming"
       ],
@@ -1907,6 +1945,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1080p gaming",
         "Ray tracing entry",
@@ -1978,6 +2017,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1080p gaming",
         "DLSS"
@@ -2048,6 +2088,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1440p gaming",
         "Ray tracing"
@@ -2118,6 +2159,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1440p gaming",
         "NVLink (2-way)"
@@ -2188,6 +2230,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1440p / 4K gaming",
         "NVLink"
@@ -2258,6 +2301,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1440p gaming",
         "NVLink"
@@ -2328,6 +2372,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "4K gaming",
         "DLSS",
@@ -2399,6 +2444,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "AI research",
         "24 GB VRAM",
@@ -2470,6 +2516,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1080p gaming",
         "CUDA 8.6"
@@ -2540,6 +2587,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1080p / 1440p",
         "12 GB for AI"
@@ -2610,6 +2658,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1440p gaming",
         "DLSS"
@@ -2680,6 +2729,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1440p gaming",
         "Ray tracing"
@@ -2750,6 +2800,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1440p gaming"
       ],
@@ -2819,6 +2870,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "4K gaming",
         "Ray tracing",
@@ -2890,6 +2942,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "4K gaming",
         "12 GB VRAM"
@@ -2960,6 +3013,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "4K gaming",
         "AI inference"
@@ -3030,6 +3084,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "AI training",
         "24 GB VRAM",
@@ -3101,6 +3156,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "4K gaming",
         "AI training"
@@ -3171,6 +3227,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1080p gaming",
         "Frame Generation"
@@ -3241,6 +3298,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1080p / 1440p",
         "Frame Generation"
@@ -3311,6 +3369,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1440p gaming",
         "Frame Generation"
@@ -3381,6 +3440,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1440p gaming",
         "DLSS 3"
@@ -3451,6 +3511,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1440p / 4K",
         "DLSS 3"
@@ -3521,6 +3582,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1440p / 4K",
         "16 GB VRAM"
@@ -3591,6 +3653,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "4K gaming",
         "AI inference"
@@ -3661,6 +3724,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "4K gaming",
         "AI inference"
@@ -3731,6 +3795,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "4K max settings",
         "AI training",
@@ -3802,6 +3867,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1080p esports",
         "DLSS 5 entry"
@@ -3872,6 +3938,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1080p gaming",
         "DLSS 5"
@@ -3942,6 +4009,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1440p gaming",
         "DLSS 5"
@@ -4012,6 +4080,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1440p gaming",
         "DLSS 5"
@@ -4082,6 +4151,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "1440p / 4K",
         "AI inference"
@@ -4152,6 +4222,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "4K gaming",
         "AI inference",
@@ -4223,6 +4294,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "4K max / 8K",
         "Local LLM",
@@ -4292,6 +4364,7 @@
         "Official NVIDIA page via Internet Archive"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "CAD (legacy)",
         "Legacy CUDA"
@@ -4362,6 +4435,7 @@
         "Official NVIDIA page via Internet Archive"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "CAD (legacy)",
         "Legacy CUDA"
@@ -4432,6 +4506,7 @@
         "Official NVIDIA page via Internet Archive"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "CAD (legacy)",
         "ECC VRAM"
@@ -4504,6 +4579,7 @@
         "Official NVIDIA driver lookup API"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "CAD / DCC",
         "Multi-monitor"
@@ -4576,6 +4652,7 @@
         "Official NVIDIA driver lookup API"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "CAD / DCC"
       ],
@@ -4647,6 +4724,7 @@
         "Official NVIDIA driver lookup API"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "FP64 compute",
         "ECC VRAM"
@@ -4711,13 +4789,19 @@
       "driverSourceIds": [
         "enterpriseHistory",
         "legacyQuadroMpv",
-        "legacyMaxwellPascalVolta"
+        "legacyMaxwellPascalVolta",
+        "legacyLinux3142",
+        "nvLinux580Readme",
+        "ubuntuPkg580"
       ],
       "driverSourceTypes": [
         "Official NVIDIA branch history",
-        "Official NVIDIA page via Internet Archive"
+        "Official NVIDIA page via Internet Archive",
+        "Official NVIDIA driver repository / README",
+        "OS vendor documentation / package archive"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: stay on the 580 legacy branch (nvidia-driver-580). Newer 590/595/610/615/620 branches do not support Pascal Quadro cards such as the P620.",
       "use": [
         "CAD / DCC"
       ],
@@ -4781,13 +4865,19 @@
       "driverSourceIds": [
         "enterpriseHistory",
         "legacyQuadroMpv",
-        "legacyMaxwellPascalVolta"
+        "legacyMaxwellPascalVolta",
+        "legacyLinux3142",
+        "nvLinux580Readme",
+        "ubuntuPkg580"
       ],
       "driverSourceTypes": [
         "Official NVIDIA branch history",
-        "Official NVIDIA page via Internet Archive"
+        "Official NVIDIA page via Internet Archive",
+        "Official NVIDIA driver repository / README",
+        "OS vendor documentation / package archive"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: stay on the 580 legacy branch (nvidia-driver-580). Newer 590/595/610/615/620 branches do not support Pascal Quadro cards such as the P620.",
       "use": [
         "CAD / DCC",
         "ECC VRAM"
@@ -4852,13 +4942,19 @@
       "driverSourceIds": [
         "enterpriseHistory",
         "legacyQuadroMpv",
-        "legacyMaxwellPascalVolta"
+        "legacyMaxwellPascalVolta",
+        "legacyLinux3142",
+        "nvLinux580Readme",
+        "ubuntuPkg580"
       ],
       "driverSourceTypes": [
         "Official NVIDIA branch history",
-        "Official NVIDIA page via Internet Archive"
+        "Official NVIDIA page via Internet Archive",
+        "Official NVIDIA driver repository / README",
+        "OS vendor documentation / package archive"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: stay on the 580 legacy branch (nvidia-driver-580). Newer 590/595/610/615/620 branches do not support Pascal Quadro cards such as the P620.",
       "use": [
         "Large models (legacy)",
         "ECC VRAM"
@@ -4875,6 +4971,83 @@
         "spec": "https://en.wikipedia.org/wiki/Quadro",
         "official": "https://www.nvidia.com/en-us/workstations/quadro/",
         "arch": "https://en.wikipedia.org/wiki/Maxwell_(microarchitecture)",
+        "driver": "https://www.nvidia.com/Download/index.aspx?lang=en-us"
+      }
+    },
+    {
+      "family": "Quadro",
+      "segment": "Workstation",
+      "generation": "P",
+      "arch": "Pascal",
+      "archKey": "pascal",
+      "released": "2018-02-01",
+      "price": 199,
+      "cuda": 512,
+      "tmu": null,
+      "rop": null,
+      "rt": 0,
+      "tensor": 0,
+      "tensorGen": "—",
+      "boost": 1354,
+      "vram": 2,
+      "memType": "GDDR5",
+      "bandwidth": 80.1,
+      "bus": 128,
+      "tdp": 40,
+      "process": 16,
+      "pcie": "PCIe 3.0 x16",
+      "fp32": 1.39,
+      "fp16": null,
+      "fp64": 0.043,
+      "tensorTF": null,
+      "cc": "6.1",
+      "dx": "12 (11_0)",
+      "gl": "4.6",
+      "vk": "1.3",
+      "cl": "1.2",
+      "dlss": "No",
+      "dlssNote": "No DLSS support",
+      "rayTracing": false,
+      "nvlink": false,
+      "ecc": false,
+      "driverBranch": "R580 RTX Enterprise",
+      "driverLabel": "Last RTX Enterprise branch for Maxwell/Pascal/Volta (582.99)",
+      "driverShort": "R580 Ent",
+      "driverVersion": "582.99",
+      "driverDate": "2026-10-21",
+      "driverStatus": "legacy",
+      "driverSourceIds": [
+        "enterpriseHistory",
+        "legacyQuadroMpv",
+        "legacyMaxwellPascalVolta",
+        "legacyLinux3142",
+        "nvLinux580Readme",
+        "ubuntuPkg580"
+      ],
+      "driverSourceTypes": [
+        "Official NVIDIA branch history",
+        "Official NVIDIA page via Internet Archive",
+        "Official NVIDIA driver repository / README",
+        "OS vendor documentation / package archive"
+      ],
+      "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: stay on the 580 legacy branch (nvidia-driver-580). Newer 590/595/610/615/620 branches do not support Pascal Quadro cards such as the P620.",
+      "use": [
+        "CAD / DCC",
+        "Low-profile workstation"
+      ],
+      "gaming": 6,
+      "ai": 2,
+      "note": "GP107 workstation card. On Ubuntu/Linux, use the nvidia-driver-580 legacy branch — the newest driver branches do not support Pascal.",
+      "name": "Quadro P620",
+      "wikiSeries": "quadro",
+      "officialKey": "quadro",
+      "id": "quadro-p620",
+      "driverUrl": "https://www.nvidia.com/Download/index.aspx?lang=en-us",
+      "links": {
+        "spec": "https://en.wikipedia.org/wiki/Quadro",
+        "official": "https://www.nvidia.com/en-us/workstations/quadro/",
+        "arch": "https://en.wikipedia.org/wiki/Pascal_(microarchitecture)",
         "driver": "https://www.nvidia.com/Download/index.aspx?lang=en-us"
       }
     },
@@ -4923,13 +5096,19 @@
       "driverSourceIds": [
         "enterpriseHistory",
         "legacyQuadroMpv",
-        "legacyMaxwellPascalVolta"
+        "legacyMaxwellPascalVolta",
+        "legacyLinux3142",
+        "nvLinux580Readme",
+        "ubuntuPkg580"
       ],
       "driverSourceTypes": [
         "Official NVIDIA branch history",
-        "Official NVIDIA page via Internet Archive"
+        "Official NVIDIA page via Internet Archive",
+        "Official NVIDIA driver repository / README",
+        "OS vendor documentation / package archive"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: stay on the 580 legacy branch (nvidia-driver-580). Newer 590/595/610/615/620 branches do not support Pascal Quadro cards such as the P620.",
       "use": [
         "CAD / DCC"
       ],
@@ -4993,13 +5172,19 @@
       "driverSourceIds": [
         "enterpriseHistory",
         "legacyQuadroMpv",
-        "legacyMaxwellPascalVolta"
+        "legacyMaxwellPascalVolta",
+        "legacyLinux3142",
+        "nvLinux580Readme",
+        "ubuntuPkg580"
       ],
       "driverSourceTypes": [
         "Official NVIDIA branch history",
-        "Official NVIDIA page via Internet Archive"
+        "Official NVIDIA page via Internet Archive",
+        "Official NVIDIA driver repository / README",
+        "OS vendor documentation / package archive"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: stay on the 580 legacy branch (nvidia-driver-580). Newer 590/595/610/615/620 branches do not support Pascal Quadro cards such as the P620.",
       "use": [
         "CAD / DCC",
         "Video editing"
@@ -5064,13 +5249,19 @@
       "driverSourceIds": [
         "enterpriseHistory",
         "legacyQuadroMpv",
-        "legacyMaxwellPascalVolta"
+        "legacyMaxwellPascalVolta",
+        "legacyLinux3142",
+        "nvLinux580Readme",
+        "ubuntuPkg580"
       ],
       "driverSourceTypes": [
         "Official NVIDIA branch history",
-        "Official NVIDIA page via Internet Archive"
+        "Official NVIDIA page via Internet Archive",
+        "Official NVIDIA driver repository / README",
+        "OS vendor documentation / package archive"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: stay on the 580 legacy branch (nvidia-driver-580). Newer 590/595/610/615/620 branches do not support Pascal Quadro cards such as the P620.",
       "use": [
         "Workstation",
         "Video editing"
@@ -5135,13 +5326,19 @@
       "driverSourceIds": [
         "enterpriseHistory",
         "legacyQuadroMpv",
-        "legacyMaxwellPascalVolta"
+        "legacyMaxwellPascalVolta",
+        "legacyLinux3142",
+        "nvLinux580Readme",
+        "ubuntuPkg580"
       ],
       "driverSourceTypes": [
         "Official NVIDIA branch history",
-        "Official NVIDIA page via Internet Archive"
+        "Official NVIDIA page via Internet Archive",
+        "Official NVIDIA driver repository / README",
+        "OS vendor documentation / package archive"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: stay on the 580 legacy branch (nvidia-driver-580). Newer 590/595/610/615/620 branches do not support Pascal Quadro cards such as the P620.",
       "use": [
         "Workstation",
         "24 GB VRAM"
@@ -5206,13 +5403,19 @@
       "driverSourceIds": [
         "enterpriseHistory",
         "legacyQuadroMpv",
-        "legacyMaxwellPascalVolta"
+        "legacyMaxwellPascalVolta",
+        "legacyLinux3142",
+        "nvLinux580Readme",
+        "ubuntuPkg580"
       ],
       "driverSourceTypes": [
         "Official NVIDIA branch history",
-        "Official NVIDIA page via Internet Archive"
+        "Official NVIDIA page via Internet Archive",
+        "Official NVIDIA driver repository / README",
+        "OS vendor documentation / package archive"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: stay on the 580 legacy branch (nvidia-driver-580). Newer 590/595/610/615/620 branches do not support Pascal Quadro cards such as the P620.",
       "use": [
         "HPC / FP64",
         "HBM2"
@@ -5277,13 +5480,19 @@
       "driverSourceIds": [
         "enterpriseHistory",
         "legacyQuadroMpv",
-        "legacyMaxwellPascalVolta"
+        "legacyMaxwellPascalVolta",
+        "legacyLinux3142",
+        "nvLinux580Readme",
+        "ubuntuPkg580"
       ],
       "driverSourceTypes": [
         "Official NVIDIA branch history",
-        "Official NVIDIA page via Internet Archive"
+        "Official NVIDIA page via Internet Archive",
+        "Official NVIDIA driver repository / README",
+        "OS vendor documentation / package archive"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "Ubuntu / Linux: stay on the 580 legacy branch (nvidia-driver-580). Newer 590/595/610/615/620 branches do not support Pascal Quadro cards such as the P620.",
       "use": [
         "HPC / FP64",
         "AI research",
@@ -5355,6 +5564,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "CAD entry",
         "Multi-monitor"
@@ -5425,6 +5635,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "CAD / DCC",
         "Low-power workstation"
@@ -5495,6 +5706,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "CAD / DCC",
         "Ray tracing",
@@ -5566,6 +5778,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "Workstation",
         "NVLink",
@@ -5637,6 +5850,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "AI workstation",
         "CAD / DCC",
@@ -5708,6 +5922,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "48 GB VRAM",
         "AI workstation",
@@ -5779,6 +5994,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "CAD / DCC",
         "Single-slot workstation"
@@ -5849,6 +6065,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "Workstation",
         "AI inference",
@@ -5920,6 +6137,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "AI workstation",
         "DCC",
@@ -5991,6 +6209,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "48 GB ECC VRAM",
         "AI training",
@@ -6062,6 +6281,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "Low-profile workstation",
         "CAD / DCC"
@@ -6132,6 +6352,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "Workstation",
         "20 GB ECC VRAM"
@@ -6202,6 +6423,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "AI workstation",
         "Simulation",
@@ -6273,6 +6495,7 @@
         "Official NVIDIA support article"
       ],
       "driverConfidence": "high",
+      "linuxDriverNote": "",
       "use": [
         "AI training",
         "48 GB ECC VRAM",
@@ -6306,6 +6529,8 @@
     "officialNews": "Official NVIDIA news / announcement",
     "officialApi": "Official NVIDIA driver lookup API",
     "officialArchive": "Official NVIDIA page via Internet Archive",
+    "nvRepo": "Official NVIDIA driver repository / README",
+    "osVendor": "OS vendor documentation / package archive",
     "firstPartyDoc": "First-party framework documentation",
     "thirdParty": "Third-party corroboration"
   },
@@ -6368,7 +6593,8 @@
         "Official NVIDIA page via Internet Archive"
       ],
       "sourceDates": [
-        "2026-11-04"
+        "2026-11-04",
+        "2025-08-27"
       ],
       "confidence": "high"
     },
@@ -6472,6 +6698,11 @@
     {
       "title": "Driver branches are hardware-gated",
       "text": "Current GeForce GRD/Studio and RTX Enterprise branches cover Turing and newer GPUs. Maxwell, Pascal and Volta end at R580 (581.80 GRD / 582.99 RTX Enterprise); Kepler ends at R470 475.14; Fermi at R390; Tesla-era Quadro FX at R340.",
+      "icon": "driver"
+    },
+    {
+      "title": "Linux / Ubuntu: Pascal Quadro needs the 580 legacy branch",
+      "text": "NVIDIA says Linux 580.* is the last series for Maxwell, Pascal and Volta. On Ubuntu, install nvidia-driver-580 (or nvidia-dkms-580 with MOK enrollment) and purge newer NVIDIA metapackages first. The newest branches cannot drive a Quadro P620 / GP107 card; do not mix NVIDIA .run installers with apt packages.",
       "icon": "driver"
     },
     {
@@ -7852,9 +8083,123 @@
       "url": "https://nvidia.custhelp.com/app/answers/detail/a_id/5706",
       "archiveUrl": "https://web.archive.org/web/20260214001209/https://nvidia.custhelp.com/app/answers/detail/a_id/5706",
       "type": "Official NVIDIA page via Internet Archive",
+      "date": "2025-08-27",
+      "accessed": "2026-11-27",
+      "confidence": "high",
+      "note": "R580 is the last RTX Enterprise branch for workstation Maxwell/Pascal/Volta; one year of full support. The Linux-specific cutover is in ID 3142."
+    },
+    {
+      "id": "nvLinuxUnix",
+      "short": "NVIDIA Unix drivers",
+      "title": "NVIDIA Unix driver download / branch definitions",
+      "url": "https://www.nvidia.com/en-us/drivers/unix/",
+      "type": "Official NVIDIA support article",
       "accessed": "2026-11-27",
       "confidence": "medium",
-      "note": "R580 is the last RTX Enterprise branch for workstation Maxwell/Pascal/Volta; one year of full support after transition."
+      "note": "Dynamic NVIDIA page; defines Unix branches and links to the legacy GPU page / archive."
+    },
+    {
+      "id": "nvLinuxLegacyGpu",
+      "short": "Unix legacy GPU list",
+      "title": "What's a legacy driver? — NVIDIA Unix legacy GPU page",
+      "url": "https://www.nvidia.com/en-us/drivers/unix/legacy-gpu/",
+      "type": "Official documentation",
+      "accessed": "2026-11-27",
+      "confidence": "high",
+      "note": "States that legacy drivers keep adding new kernel / X-server support; the 580.xx list includes Quadro P620 device IDs 1CB6 and 1CBD."
+    },
+    {
+      "id": "nvLinuxLatestTxt",
+      "short": "Linux driver archive index",
+      "title": "NVIDIA Linux x86_64 driver archive — latest.txt",
+      "url": "https://download.nvidia.com/XFree86/Linux-x86_64/latest.txt",
+      "type": "Official NVIDIA driver repository / README",
+      "date": "2026-11-17",
+      "accessed": "2026-11-27",
+      "confidence": "high",
+      "note": "Snapshot reads \"620.73.04 620.73.04/NVIDIA-Linux-x86_64-620.73.04.run\": the newest upstream branch is 620, not 580."
+    },
+    {
+      "id": "nvLinux580Readme",
+      "short": "Linux 580.196.07 chips",
+      "title": "NVIDIA Linux x86_64 580.196.07 README — supported chips",
+      "url": "https://download.nvidia.com/XFree86/Linux-x86_64/580.196.07/README/supportedchips.html",
+      "type": "Official NVIDIA driver repository / README",
+      "date": "2026-10-07",
+      "accessed": "2026-11-27",
+      "confidence": "high",
+      "note": "Newest R580 point release in the NVIDIA archive; explicitly lists Quadro P620 (1CB6, 1CBD)."
+    },
+    {
+      "id": "nvLinux580CommonProblems",
+      "short": "Linux 580 README problems",
+      "title": "NVIDIA Linux 580.196.07 README — common problems",
+      "url": "https://download.nvidia.com/XFree86/Linux-x86_64/580.196.07/README/commonproblems.html",
+      "type": "Official NVIDIA driver repository / README",
+      "date": "2026-10-07",
+      "accessed": "2026-11-27",
+      "confidence": "high",
+      "note": "Warns about nouveau already using the GPU and unsigned NVIDIA kernel modules with UEFI Secure Boot."
+    },
+    {
+      "id": "cudaInstallLinux",
+      "short": "CUDA Linux install guide",
+      "title": "CUDA Installation Guide for Linux",
+      "url": "https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html",
+      "type": "Official documentation",
+      "accessed": "2026-11-27",
+      "confidence": "high",
+      "note": "Recommends distribution-specific packages and removing conflicting previous installs; Debian/Ubuntu: apt --purge remove <package_name>."
+    },
+    {
+      "id": "ubuntuPkg580",
+      "short": "Ubuntu nvidia-driver-580",
+      "title": "Ubuntu package: nvidia-driver-580 (noble)",
+      "url": "https://packages.ubuntu.com/noble/nvidia-driver-580",
+      "type": "OS vendor documentation / package archive",
+      "accessed": "2026-11-27",
+      "confidence": "high",
+      "note": "580.178.04-0ubuntu0.24.04.1 in noble; also listed for jammy/resolute. -open, -server and -server-open variants exist."
+    },
+    {
+      "id": "ubuntuInstall",
+      "short": "Ubuntu NVIDIA install guide",
+      "title": "Ubuntu Desktop — Install NVIDIA drivers",
+      "url": "https://documentation.ubuntu.com/desktop/en/latest/how-to/graphics/install-nvidia-drivers/",
+      "type": "OS vendor documentation / package archive",
+      "accessed": "2026-11-27",
+      "confidence": "high",
+      "note": "Recommends Ubuntu packages over NVIDIA downloads; ubuntu-drivers / Additional Drivers use signed prebuilt modules and can remove conflicting drivers."
+    },
+    {
+      "id": "ubuntuDkms",
+      "short": "Ubuntu NVIDIA DKMS guide",
+      "title": "Ubuntu Desktop — Build your own NVIDIA modules using the DKMS package",
+      "url": "https://documentation.ubuntu.com/desktop/en/latest/how-to/graphics/build-your-own-nvidia-modules-using-the-dkms-package/",
+      "type": "OS vendor documentation / package archive",
+      "accessed": "2026-11-27",
+      "confidence": "high",
+      "note": "DKMS modules are not signed with Canonical’s key and need MOK enrollment with Secure Boot; documents purge / switch commands."
+    },
+    {
+      "id": "ubuntuTroubleshoot",
+      "short": "Ubuntu NVIDIA troubleshooting",
+      "title": "Ubuntu Desktop — Troubleshoot your NVIDIA GPU and drivers",
+      "url": "https://documentation.ubuntu.com/desktop/en/latest/how-to/graphics/troubleshoot-nvidia/",
+      "type": "OS vendor documentation / package archive",
+      "accessed": "2026-11-27",
+      "confidence": "high",
+      "note": "Covers driver/library version mismatch, the reboot fix, and nouveau blacklist / initramfs recovery."
+    },
+    {
+      "id": "quadroP620Spec",
+      "short": "Quadro P620 specs",
+      "title": "Wikipedia Quadro specification table (P620 row)",
+      "url": "https://en.wikipedia.org/wiki/Quadro",
+      "type": "Third-party corroboration",
+      "accessed": "2026-11-27",
+      "confidence": "medium",
+      "note": "P620: GP107-855, 512 CUDA cores, 2 GB GDDR5 128-bit 80.13 GB/s, 1266–1354 MHz, CC 6.1, 40 W, 2018-02-01; cites NVIDIA Quadro GPUs page."
     },
     {
       "id": "legacyQuadroKepler",
@@ -8003,7 +8348,9 @@
         "Official NVIDIA branch history",
         "Official NVIDIA page via Internet Archive"
       ],
-      "sourceDates": [],
+      "sourceDates": [
+        "2025-08-27"
+      ],
       "confidence": "high"
     },
     {
@@ -8485,6 +8832,7 @@
       ],
       "sourceDates": [
         "2025-07-31",
+        "2025-08-27",
         "2025-11-04",
         "2026-11-04",
         "2026-11-04"
@@ -8492,10 +8840,211 @@
       "confidence": "high"
     }
   ],
+  "linuxUbuntuDrivers": [
+    {
+      "id": "ubuntuCurrent",
+      "name": "Current Ubuntu NVIDIA packages",
+      "short": "Ubuntu current",
+      "badge": "Ubuntu · Default",
+      "badgeTone": "current",
+      "color": "green",
+      "audience": "Ubuntu desktop users with Turing and newer NVIDIA GPUs",
+      "cadence": "Ubuntu archive updates when Canonical packages a new NVIDIA branch.",
+      "focus": "Default apt / ubuntu-drivers / Additional Drivers path. Not compatible with Pascal Quadro.",
+      "current": "nvidia-driver-590 / 595 / 610 / 615 offered by apt",
+      "currentDate": "2026-11-27",
+      "versions": "Upstream Linux archive is at 620.73.04; Ubuntu also lists older -470 and -570 packages.",
+      "lifecycle": "Pascal is not covered by these branches; Linux Pascal support ends at 580.*.",
+      "pros": [
+        "Signed prebuilt modules",
+        "Secure Boot-friendly",
+        "Best for Turing and newer"
+      ],
+      "cons": [
+        "No Quadro P620 support",
+        "Newer branch cannot be forced onto GP107"
+      ],
+      "url": "https://documentation.ubuntu.com/desktop/en/latest/how-to/graphics/install-nvidia-drivers/",
+      "sources": [
+        "ubuntuInstall",
+        "ubuntuPkg580",
+        "legacyLinux3142",
+        "nvLinuxLatestTxt"
+      ],
+      "sourceTypes": [
+        "OS vendor documentation / package archive",
+        "Official NVIDIA page via Internet Archive",
+        "Official NVIDIA driver repository / README"
+      ],
+      "sourceDates": [
+        "2026-01-14",
+        "2026-11-17"
+      ],
+      "confidence": "high",
+      "provenanceNote": "Snapshot: newest upstream Linux branch is 620.73.04; Ubuntu lists newer branches, but NVIDIA ends Linux Pascal at 580.*."
+    },
+    {
+      "id": "ubuntu580Legacy",
+      "name": "Ubuntu 580 legacy driver for Pascal Quadro",
+      "short": "Ubuntu R580",
+      "badge": "Ubuntu · Pascal legacy",
+      "badgeTone": "legacy",
+      "color": "amber",
+      "audience": "Quadro P620 / P2000 / P4000 and other Maxwell, Pascal and Volta workstation GPUs",
+      "cadence": "Fixed legacy branch; 580.178.04 packaged for jammy/noble/resolute at snapshot.",
+      "focus": "Pin to nvidia-driver-580; purge conflicting NVIDIA packages first; do not mix .run and apt installs.",
+      "current": "nvidia-driver-580 · 580.178.04-0ubuntu0.24.04.1 (noble)",
+      "currentDate": "2026-11-27",
+      "versions": "Upstream R580 archive: 580.196.07 (2026-10-07); P620 device IDs 1CB6 / 1CBD.",
+      "lifecycle": "Last Linux branch for GPxxx Pascal per NVIDIA ID 3142; kernel/X-server and critical fixes only.",
+      "pros": [
+        "Only supported Linux branch for P620",
+        "Available from Ubuntu archive",
+        "Works with Secure Boot signed modules"
+      ],
+      "cons": [
+        "No new features",
+        "Ubuntu package lags upstream point release",
+        "Will transition when the branch retires"
+      ],
+      "url": "https://packages.ubuntu.com/noble/nvidia-driver-580",
+      "sources": [
+        "ubuntuPkg580",
+        "legacyLinux3142",
+        "legacyQuadroMpv",
+        "nvLinux580Readme",
+        "cudaInstallLinux",
+        "ubuntuInstall"
+      ],
+      "sourceTypes": [
+        "OS vendor documentation / package archive",
+        "Official NVIDIA page via Internet Archive",
+        "Official NVIDIA driver repository / README",
+        "Official documentation"
+      ],
+      "sourceDates": [
+        "2026-01-14",
+        "2025-08-27",
+        "2026-10-07"
+      ],
+      "confidence": "high",
+      "provenanceNote": "Ubuntu package is 580.178.04; NVIDIA README confirms P620 in 580.196.07; CUDA guide recommends distro packages and removing conflicting installs."
+    },
+    {
+      "id": "ubuntuDkmsSecureBoot",
+      "name": "Ubuntu DKMS / Secure Boot recovery",
+      "short": "Ubuntu DKMS/MOK",
+      "badge": "Ubuntu · Recovery",
+      "badgeTone": "discontinued",
+      "color": "red",
+      "audience": "Custom kernels or systems where prebuilt 580 modules are unavailable",
+      "cadence": "Only when needed; rebuilds against the running kernel.",
+      "focus": "Install linux-headers plus nvidia-dkms-580, enroll MOK, purge old branches first and avoid third-party .run installers.",
+      "current": "sudo ubuntu-drivers install --include-dkms",
+      "currentDate": "2026-11-27",
+      "versions": "Canonical warning: DKMS modules are not signed with Canonical’s key and do not support Secure Boot without own-key enrollment.",
+      "lifecycle": "Fallback path, not default; use prebuilt signed modules when available.",
+      "pros": [
+        "Works on custom kernels",
+        "Can recover from version mismatch"
+      ],
+      "cons": [
+        "MOK enrollment required",
+        "Can break Secure Boot",
+        "More maintenance after kernel upgrades"
+      ],
+      "url": "https://documentation.ubuntu.com/desktop/en/latest/how-to/graphics/build-your-own-nvidia-modules-using-the-dkms-package/",
+      "sources": [
+        "ubuntuDkms",
+        "ubuntuTroubleshoot",
+        "ubuntuInstall",
+        "nvLinux580CommonProblems"
+      ],
+      "sourceTypes": [
+        "OS vendor documentation / package archive",
+        "Official NVIDIA driver repository / README"
+      ],
+      "sourceDates": [
+        "2026-10-07"
+      ],
+      "confidence": "high",
+      "provenanceNote": "Troubleshoot doc covers API mismatch and nouveau blacklisting; NVIDIA README warns about unsigned kernel modules with UEFI Secure Boot."
+    }
+  ],
+  "linuxUbuntuSteps": [
+    {
+      "title": "Pin the last supported branch",
+      "text": "Use Ubuntu packages / ubuntu-drivers rather than an NVIDIA .run installer. For a P620 or any Pascal workstation card, request branch 580.",
+      "cmd": "sudo ubuntu-drivers install nvidia:580",
+      "sources": [
+        "ubuntuInstall",
+        "ubuntuPkg580",
+        "legacyLinux3142"
+      ],
+      "sourceTypes": [
+        "OS vendor documentation / package archive",
+        "Official NVIDIA page via Internet Archive"
+      ],
+      "sourceDates": [
+        "2026-01-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Purge a conflicting newer branch",
+      "text": "If 590/595/610/615 is already installed, remove that branch before switching. Replace 615 with the branch actually installed; Canonical documents the same purge pattern.",
+      "cmd": "sudo apt --purge remove '*nvidia*615*'",
+      "sources": [
+        "ubuntuInstall",
+        "ubuntuDkms",
+        "cudaInstallLinux"
+      ],
+      "sourceTypes": [
+        "OS vendor documentation / package archive",
+        "Official documentation"
+      ],
+      "sourceDates": [],
+      "confidence": "high"
+    },
+    {
+      "title": "Custom-kernel fallback only",
+      "text": "When prebuilt signed 580 modules are unavailable, install DKMS headers and enroll the MOK at reboot. Canonical does not recommend DKMS on standard kernels.",
+      "cmd": "sudo apt install nvidia-dkms-580 linux-headers-$(uname -r)",
+      "sources": [
+        "ubuntuDkms",
+        "nvLinux580CommonProblems"
+      ],
+      "sourceTypes": [
+        "OS vendor documentation / package archive",
+        "Official NVIDIA driver repository / README"
+      ],
+      "sourceDates": [
+        "2026-10-07"
+      ],
+      "confidence": "high"
+    },
+    {
+      "title": "Verify after reboot",
+      "text": "Confirm the GPU appears on driver 580.x. If NVML reports a driver/library version mismatch, reboot to load the new kernel module.",
+      "cmd": "nvidia-smi",
+      "sources": [
+        "ubuntuTroubleshoot",
+        "nvLinux580Readme"
+      ],
+      "sourceTypes": [
+        "OS vendor documentation / package archive",
+        "Official NVIDIA driver repository / README"
+      ],
+      "sourceDates": [
+        "2026-10-07"
+      ],
+      "confidence": "high"
+    }
+  ],
   "methodology": [
     "Driver facts are a dated snapshot (2026-11-27), not an evergreen claim. Exact point releases change frequently; follow the official links for the latest release.",
     "Every branch, lifecycle date and compatibility row carries source IDs resolved in driverSources.js, including source type, publisher date where available, and a confidence rating.",
-    "Official NVIDIA docs, news, support articles and the GeForce driver lookup API are primary sources. Wayback snapshots are used only where custhelp pages are no longer directly reachable.",
+    "Official NVIDIA docs, news, support articles, Linux driver README files and the GeForce driver lookup API are primary sources. Canonical package / documentation pages are primary sources for Ubuntu guidance. Wayback snapshots are used only where custhelp pages are no longer directly reachable.",
     "Third-party pages are used only to corroborate dynamic NVIDIA product pages (notably per-SKU NVLink availability) and are marked medium confidence.",
     "Hardware specifications were cross-checked against NVIDIA product pages and published specification tables (see per-card source links).",
     "Gaming index is a curated relative raster-performance guide at 1440p Ultra, normalised so RTX 4090 = 100. It does not include DLSS frame generation.",
@@ -8624,7 +9173,9 @@
         "Official NVIDIA branch history",
         "Official NVIDIA page via Internet Archive"
       ],
-      "sourceDates": [],
+      "sourceDates": [
+        "2025-08-27"
+      ],
       "confidence": "high"
     },
     {
@@ -8961,9 +9512,39 @@
     },
     {
       "title": "Linux legacy GPU support plan",
-      "desc": "Final Linux branch versions",
+      "desc": "580.* is the final Linux Pascal branch",
       "url": "https://web.archive.org/web/20260428231730/https://nvidia.custhelp.com/app/answers/detail/a_id/3142/",
       "group": "Lifecycle"
+    },
+    {
+      "title": "Quadro M/P/V support plan",
+      "desc": "R580 is the final RTX Enterprise branch for Pascal Quadro",
+      "url": "https://web.archive.org/web/20260214001209/https://nvidia.custhelp.com/app/answers/detail/a_id/5706",
+      "group": "Lifecycle"
+    },
+    {
+      "title": "Ubuntu install NVIDIA drivers",
+      "desc": "Canonical apt / ubuntu-drivers guidance",
+      "url": "https://documentation.ubuntu.com/desktop/en/latest/how-to/graphics/install-nvidia-drivers/",
+      "group": "Linux"
+    },
+    {
+      "title": "Ubuntu nvidia-driver-580",
+      "desc": "Legacy Pascal package in the Ubuntu archive",
+      "url": "https://packages.ubuntu.com/noble/nvidia-driver-580",
+      "group": "Linux"
+    },
+    {
+      "title": "Ubuntu DKMS / Secure Boot",
+      "desc": "MOK, custom kernels and purge commands",
+      "url": "https://documentation.ubuntu.com/desktop/en/latest/how-to/graphics/build-your-own-nvidia-modules-using-the-dkms-package/",
+      "group": "Linux"
+    },
+    {
+      "title": "Linux 580.196.07 supported chips",
+      "desc": "NVIDIA README listing Quadro P620",
+      "url": "https://download.nvidia.com/XFree86/Linux-x86_64/580.196.07/README/supportedchips.html",
+      "group": "Linux"
     },
     {
       "title": "CUDA GPUs list",
@@ -9337,9 +9918,123 @@
       "url": "https://nvidia.custhelp.com/app/answers/detail/a_id/5706",
       "archiveUrl": "https://web.archive.org/web/20260214001209/https://nvidia.custhelp.com/app/answers/detail/a_id/5706",
       "type": "Official NVIDIA page via Internet Archive",
+      "date": "2025-08-27",
+      "accessed": "2026-11-27",
+      "confidence": "high",
+      "note": "R580 is the last RTX Enterprise branch for workstation Maxwell/Pascal/Volta; one year of full support. The Linux-specific cutover is in ID 3142."
+    },
+    "nvLinuxUnix": {
+      "id": "nvLinuxUnix",
+      "short": "NVIDIA Unix drivers",
+      "title": "NVIDIA Unix driver download / branch definitions",
+      "url": "https://www.nvidia.com/en-us/drivers/unix/",
+      "type": "Official NVIDIA support article",
       "accessed": "2026-11-27",
       "confidence": "medium",
-      "note": "R580 is the last RTX Enterprise branch for workstation Maxwell/Pascal/Volta; one year of full support after transition."
+      "note": "Dynamic NVIDIA page; defines Unix branches and links to the legacy GPU page / archive."
+    },
+    "nvLinuxLegacyGpu": {
+      "id": "nvLinuxLegacyGpu",
+      "short": "Unix legacy GPU list",
+      "title": "What's a legacy driver? — NVIDIA Unix legacy GPU page",
+      "url": "https://www.nvidia.com/en-us/drivers/unix/legacy-gpu/",
+      "type": "Official documentation",
+      "accessed": "2026-11-27",
+      "confidence": "high",
+      "note": "States that legacy drivers keep adding new kernel / X-server support; the 580.xx list includes Quadro P620 device IDs 1CB6 and 1CBD."
+    },
+    "nvLinuxLatestTxt": {
+      "id": "nvLinuxLatestTxt",
+      "short": "Linux driver archive index",
+      "title": "NVIDIA Linux x86_64 driver archive — latest.txt",
+      "url": "https://download.nvidia.com/XFree86/Linux-x86_64/latest.txt",
+      "type": "Official NVIDIA driver repository / README",
+      "date": "2026-11-17",
+      "accessed": "2026-11-27",
+      "confidence": "high",
+      "note": "Snapshot reads \"620.73.04 620.73.04/NVIDIA-Linux-x86_64-620.73.04.run\": the newest upstream branch is 620, not 580."
+    },
+    "nvLinux580Readme": {
+      "id": "nvLinux580Readme",
+      "short": "Linux 580.196.07 chips",
+      "title": "NVIDIA Linux x86_64 580.196.07 README — supported chips",
+      "url": "https://download.nvidia.com/XFree86/Linux-x86_64/580.196.07/README/supportedchips.html",
+      "type": "Official NVIDIA driver repository / README",
+      "date": "2026-10-07",
+      "accessed": "2026-11-27",
+      "confidence": "high",
+      "note": "Newest R580 point release in the NVIDIA archive; explicitly lists Quadro P620 (1CB6, 1CBD)."
+    },
+    "nvLinux580CommonProblems": {
+      "id": "nvLinux580CommonProblems",
+      "short": "Linux 580 README problems",
+      "title": "NVIDIA Linux 580.196.07 README — common problems",
+      "url": "https://download.nvidia.com/XFree86/Linux-x86_64/580.196.07/README/commonproblems.html",
+      "type": "Official NVIDIA driver repository / README",
+      "date": "2026-10-07",
+      "accessed": "2026-11-27",
+      "confidence": "high",
+      "note": "Warns about nouveau already using the GPU and unsigned NVIDIA kernel modules with UEFI Secure Boot."
+    },
+    "cudaInstallLinux": {
+      "id": "cudaInstallLinux",
+      "short": "CUDA Linux install guide",
+      "title": "CUDA Installation Guide for Linux",
+      "url": "https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html",
+      "type": "Official documentation",
+      "accessed": "2026-11-27",
+      "confidence": "high",
+      "note": "Recommends distribution-specific packages and removing conflicting previous installs; Debian/Ubuntu: apt --purge remove <package_name>."
+    },
+    "ubuntuPkg580": {
+      "id": "ubuntuPkg580",
+      "short": "Ubuntu nvidia-driver-580",
+      "title": "Ubuntu package: nvidia-driver-580 (noble)",
+      "url": "https://packages.ubuntu.com/noble/nvidia-driver-580",
+      "type": "OS vendor documentation / package archive",
+      "accessed": "2026-11-27",
+      "confidence": "high",
+      "note": "580.178.04-0ubuntu0.24.04.1 in noble; also listed for jammy/resolute. -open, -server and -server-open variants exist."
+    },
+    "ubuntuInstall": {
+      "id": "ubuntuInstall",
+      "short": "Ubuntu NVIDIA install guide",
+      "title": "Ubuntu Desktop — Install NVIDIA drivers",
+      "url": "https://documentation.ubuntu.com/desktop/en/latest/how-to/graphics/install-nvidia-drivers/",
+      "type": "OS vendor documentation / package archive",
+      "accessed": "2026-11-27",
+      "confidence": "high",
+      "note": "Recommends Ubuntu packages over NVIDIA downloads; ubuntu-drivers / Additional Drivers use signed prebuilt modules and can remove conflicting drivers."
+    },
+    "ubuntuDkms": {
+      "id": "ubuntuDkms",
+      "short": "Ubuntu NVIDIA DKMS guide",
+      "title": "Ubuntu Desktop — Build your own NVIDIA modules using the DKMS package",
+      "url": "https://documentation.ubuntu.com/desktop/en/latest/how-to/graphics/build-your-own-nvidia-modules-using-the-dkms-package/",
+      "type": "OS vendor documentation / package archive",
+      "accessed": "2026-11-27",
+      "confidence": "high",
+      "note": "DKMS modules are not signed with Canonical’s key and need MOK enrollment with Secure Boot; documents purge / switch commands."
+    },
+    "ubuntuTroubleshoot": {
+      "id": "ubuntuTroubleshoot",
+      "short": "Ubuntu NVIDIA troubleshooting",
+      "title": "Ubuntu Desktop — Troubleshoot your NVIDIA GPU and drivers",
+      "url": "https://documentation.ubuntu.com/desktop/en/latest/how-to/graphics/troubleshoot-nvidia/",
+      "type": "OS vendor documentation / package archive",
+      "accessed": "2026-11-27",
+      "confidence": "high",
+      "note": "Covers driver/library version mismatch, the reboot fix, and nouveau blacklist / initramfs recovery."
+    },
+    "quadroP620Spec": {
+      "id": "quadroP620Spec",
+      "short": "Quadro P620 specs",
+      "title": "Wikipedia Quadro specification table (P620 row)",
+      "url": "https://en.wikipedia.org/wiki/Quadro",
+      "type": "Third-party corroboration",
+      "accessed": "2026-11-27",
+      "confidence": "medium",
+      "note": "P620: GP107-855, 512 CUDA cores, 2 GB GDDR5 128-bit 80.13 GB/s, 1266–1354 MHz, CC 6.1, 40 W, 2018-02-01; cites NVIDIA Quadro GPUs page."
     },
     "legacyQuadroKepler": {
       "id": "legacyQuadroKepler",
@@ -9508,7 +10203,8 @@
         "Official NVIDIA branch history"
       ],
       "sourceDates": [
-        "2025-07-31"
+        "2025-07-31",
+        "2025-08-27"
       ],
       "confidence": "high"
     },

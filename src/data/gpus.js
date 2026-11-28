@@ -124,6 +124,7 @@ const base = {
   driverSourceIds: [],
   driverSourceTypes: [],
   driverConfidence: 'high',
+  linuxDriverNote: '',
   use: [],
   gaming: 0,
   ai: 0,
@@ -193,10 +194,13 @@ function driverFor(gpu) {
       driverDate: workstation ? '2026-10-21' : '2025-11-04',
       driverStatus: 'legacy',
       driverSourceIds: workstation
-        ? ['enterpriseHistory', 'legacyQuadroMpv', 'legacyMaxwellPascalVolta']
-        : ['legacyMaxwellPascalVolta', 'driver58180'],
+        ? ['enterpriseHistory', 'legacyQuadroMpv', 'legacyMaxwellPascalVolta', 'legacyLinux3142', 'nvLinux580Readme', 'ubuntuPkg580']
+        : ['legacyMaxwellPascalVolta', 'driver58180', 'legacyLinux3142'],
       driverConfidence: 'high',
       driverUrl: workstation ? DRIVER_LINKS.enterprise : DRIVER_LINKS.legacy,
+      linuxDriverNote: workstation
+        ? 'Ubuntu / Linux: stay on the 580 legacy branch (nvidia-driver-580). Newer 590/595/610/615/620 branches do not support Pascal Quadro cards such as the P620.'
+        : 'Ubuntu / Linux: 580.* is the last Maxwell/Pascal/Volta driver series; use nvidia-driver-580.',
     }
   }
 
@@ -634,6 +638,12 @@ const quadro = [
     fp32: 6.84, fp64: 0.214, cc: '5.2', vk: '1.3', ecc: true,
 
     gaming: 17, ai: 8, use: ['Large models (legacy)', 'ECC VRAM'], wikiSeries: 'quadro', officialKey: 'quadro' }),
+  g({ name: 'Quadro P620', family: 'Quadro', segment: 'Workstation', generation: 'P', arch: 'Pascal', archKey: 'pascal', released: '2018-02-01', price: 199,
+    cuda: 512, boost: 1354, vram: 2, memType: 'GDDR5', bandwidth: 80.1, bus: 128, tdp: 40, process: 16, pcie: pcie3,
+    fp32: 1.39, fp64: 0.043, cc: '6.1', vk: '1.3',
+
+    gaming: 6, ai: 2, use: ['CAD / DCC', 'Low-profile workstation'], wikiSeries: 'quadro', officialKey: 'quadro',
+    note: 'GP107 workstation card. On Ubuntu/Linux, use the nvidia-driver-580 legacy branch — the newest driver branches do not support Pascal.' }),
   g({ name: 'Quadro P2000', family: 'Quadro', segment: 'Workstation', generation: 'P', arch: 'Pascal', archKey: 'pascal', released: '2017-02-06', price: 649,
     cuda: 1024, boost: 1480, vram: 5, memType: 'GDDR5', bandwidth: 140.2, bus: 160, tdp: 75, process: 16, pcie: pcie3,
     fp32: 3.03, fp64: 0.095, cc: '6.1', vk: '1.3',
