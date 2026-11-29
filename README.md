@@ -54,6 +54,20 @@ Node.js 20+ recommended.
 
 GitHub Actions (`.github/workflows/deploy-pages.yml`) builds the app and deploys `dist/` to GitHub Pages on every push to `main` or `master`. The Vite config uses `base: './'` so relative asset paths work from the project subpath.
 
+## Search engine indexing
+
+The site ships `robots.txt` and a single-URL `sitemap.xml` in `public/`. `npm run build` regenerates the sitemap with the current date before Vite copies both files into `dist/`.
+
+To submit the site to Google:
+
+1. Open [Google Search Console](https://search.google.com/search-console/) and add a **URL prefix** property for `https://marco-gallegos.github.io/gpu-atlas/`.
+2. Verify ownership. Because the repo is public on the same GitHub account, the **GitHub** verification method is usually easiest; otherwise use the HTML file or DNS method.
+3. Open **Sitemaps**, enter `sitemap.xml`, and submit. The full URL is `https://marco-gallegos.github.io/gpu-atlas/sitemap.xml`.
+4. Use **URL Inspection** on the homepage and click **Request indexing** for the first submission.
+5. Check **Pages** and **Robots.txt** reports after a few days. Indexing is not instant.
+
+> Note: GPU Atlas is a client-rendered single-page app. Google can render Vue, but only the initial Compare tab is present in the served HTML. The Drivers and References tabs become visible after user interaction; add server-side rendering or pre-rendering if you need every tab's text indexed independently.
+
 ## License / disclaimer
 
 Independent comparison project; not affiliated with NVIDIA Corporation. All trademarks are the property of their respective owners.

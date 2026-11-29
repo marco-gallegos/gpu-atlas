@@ -6,9 +6,10 @@
   "description": "GPU Atlas — compare NVIDIA GTX, Quadro and RTX graphics cards for gaming and AI workloads",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run generate:sitemap && vite build",
     "preview": "vite preview",
-    "export:data": "node scripts/export-dataset.mjs"
+    "export:data": "node scripts/export-dataset.mjs",
+    "generate:sitemap": "node scripts/generate-sitemap.mjs"
   },
   "dependencies": {
     "vue": "^3.5.13"
