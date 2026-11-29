@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { gpus, families, generations, architectures } from './data/gpus'
 import GpuTable from './components/GpuTable.vue'
 import GpuDetail from './components/GpuDetail.vue'
@@ -9,6 +9,10 @@ import ReferencesPanel from './components/ReferencesPanel.vue'
 
 const tab = ref('compare')
 const query = ref('')
+const draftQuery = ref('')
+const searchDialog = ref(null)
+const searchInput = ref(null)
+const resultsBar = ref(null)
 const family = ref('All')
 const generation = ref('All')
 const architecture = ref('All')
@@ -17,13 +21,19 @@ const sortDir = ref('desc')
 const selected = ref([])
 const detailId = ref(null)
 
+const suggestions = ['1630', 'RTX 5090', 'Quadro P620', 'Turing', 'CC 7.5']
+
 // Normalize punctuation and whitespace so "gtx-1630", "GTX  1630" and "1630"
 // all find the same card. Every token must match somewhere in the record.
 function normalizeSearch(value) {
   return String(value ?? '').toLowerCase().replace(/[^a-z0-9.]+/g, ' ').trim()
 }
+function tokensFor(value) {
+  return normalizeSearch(value).split(' ').filter(Boolean)
+}
 
-const searchTokens = computed(() => normalizeSearch(query.value).split(' ').filter(Boolean))
+const searchTokens = computed(() => tokensFor(query.value))
+const draftTokens = computed(() => tokensFor(draftQuery.value))
 const searchable = computed(() => new Map(gpus.map(gpu => [gpu.id, normalizeSearch([
   gpu.id,
   gpu.name,
@@ -36,15 +46,21 @@ const searchable = computed(() => new Map(gpus.map(gpu => [gpu.id, normalizeSear
   ...gpu.use,
 ].join(' '))])))
 
+function matchesFilters(gpu) {
+  if (family.value !== 'All' && !gpu.family.includes(family.value)) return false
+  if (generation.value !== 'All' && gpu.generation !== generation.value) return false
+  if (architecture.value !== 'All' && gpu.arch !== architecture.value) return false
+  return true
+}
+
+function matchesTokens(gpu, tokens) {
+  if (!tokens.length) return true
+  const haystack = searchable.value.get(gpu.id) || ''
+  return tokens.every(token => haystack.includes(token))
+}
+
 const filtered = computed(() => {
-  const list = gpus.filter(gpu => {
-    if (family.value !== 'All' && !gpu.family.includes(family.value)) return false
-    if (generation.value !== 'All' && gpu.generation !== generation.value) return false
-    if (architecture.value !== 'All' && gpu.arch !== architecture.value) return false
-    if (!searchTokens.value.length) return true
-    const haystack = searchable.value.get(gpu.id) || ''
-    return searchTokens.value.every(token => haystack.includes(token))
-  })
+  const list = gpus.filter(gpu => matchesFilters(gpu) && matchesTokens(gpu, searchTokens.value))
   return list.sort((a, b) => {
     const av = a[sortKey.value]
     const bv = b[sortKey.value]
@@ -57,8 +73,38 @@ const filtered = computed(() => {
   })
 })
 
+const draftCount = computed(() => gpus.filter(gpu => matchesFilters(gpu) && matchesTokens(gpu, draftTokens.value)).length)
+
 const selectedGpus = computed(() => selected.value.map(id => gpus.find(g => g.id === id)).filter(Boolean))
 const detailGpu = computed(() => detailId.value ? gpus.find(g => g.id === detailId.value) : null)
+
+async function openSearch() {
+  draftQuery.value = query.value
+  searchDialog.value?.showModal()
+  await nextTick()
+  searchInput.value?.focus()
+}
+
+function closeSearch() {
+  searchDialog.value?.close()
+}
+
+async function applySearch() {
+  query.value = draftQuery.value.trim()
+  closeSearch()
+  await nextTick()
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  resultsBar.value?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+}
+
+function chooseSuggestion(value) {
+  draftQuery.value = value
+  applySearch()
+}
+
+function onSearchBackdrop(event) {
+  if (event.target === searchDialog.value) closeSearch()
+}
 
 function setSort(key) {
   if (sortKey.value === key) sortDir.value = sortDir.value === 'asc' ? 'desc' : 'asc'
@@ -73,6 +119,7 @@ function toggleSelected(id) {
 
 function clearFilters() {
   query.value = ''
+  draftQuery.value = ''
   family.value = 'All'
   generation.value = 'All'
   architecture.value = 'All'
@@ -113,20 +160,22 @@ window.addEventListener('keydown', handleKey)
     <main v-if="tab === 'compare'">
       <div class="filter-bar">
         <div class="field search-field">
-          <label for="search">Search</label>
-          <div class="search-wrap">
-            <input
-              id="search"
-              v-model="query"
-              type="search"
-              autocomplete="off"
-              spellcheck="false"
-              enterkeyhint="search"
-              placeholder="Model, arch, CC or use case…"
-              @keydown.esc="query = ''"
-            />
-            <button v-if="query" class="search-clear" aria-label="Clear search" @click="query = ''">×</button>
-          </div>
+          <label for="search-trigger">Search</label>
+          <button
+            id="search-trigger"
+            type="button"
+            class="search-trigger"
+            aria-haspopup="dialog"
+            :aria-label="query ? `Search GPUs — current query: ${query}` : 'Search GPUs'"
+            @click="openSearch"
+          >
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m16.5 16.5 4 4" />
+            </svg>
+            <span class="search-trigger-text" :class="{ placeholder: !query }">{{ query || 'Model, arch, CC or use case…' }}</span>
+            <span v-if="query" class="search-trigger-count">{{ filtered.length }}</span>
+          </button>
         </div>
         <div class="field family-field">
           <label for="family">Family</label>
@@ -149,7 +198,7 @@ window.addEventListener('keydown', handleKey)
         <button class="btn btn-ghost reset-btn" @click="clearFilters">Reset</button>
       </div>
 
-      <div class="results-bar">
+      <div ref="resultsBar" id="results" class="results-bar">
         <h2>{{ filtered.length }} GPU{{ filtered.length === 1 ? '' : 's' }} <span class="dim">/ {{ gpus.length }}</span></h2>
         <span class="hint">Click a GPU name for full details · tick the box to compare up to 6 cards · click a column header to sort</span>
       </div>
@@ -193,5 +242,47 @@ window.addEventListener('keydown', handleKey)
     </footer>
 
     <GpuDetail v-if="detailGpu" :gpu="detailGpu" @close="detailId = null" />
+
+    <dialog ref="searchDialog" class="search-dialog" @click="onSearchBackdrop">
+      <form class="search-popup" @submit.prevent="applySearch">
+        <div class="popup-head">
+          <div>
+            <h2>Search GPUs</h2>
+            <p>Model, architecture, compute capability or use case</p>
+          </div>
+          <button type="button" class="popup-close" aria-label="Close search" @click="closeSearch">×</button>
+        </div>
+
+        <div class="field popup-field search-wrap">
+          <label class="sr-only" for="popup-search">Search query</label>
+          <input
+            id="popup-search"
+            ref="searchInput"
+            v-model="draftQuery"
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            enterkeyhint="search"
+            placeholder="Try “1630”, “RTX 5090” or “Turing”"
+          />
+          <button v-if="draftQuery" type="button" class="search-clear" aria-label="Clear search" @click="draftQuery = ''">×</button>
+        </div>
+
+        <div class="suggestions">
+          <span>Popular:</span>
+          <button v-for="suggestion in suggestions" :key="suggestion" type="button" @click="chooseSuggestion(suggestion)">
+            {{ suggestion }}
+          </button>
+        </div>
+
+        <div class="popup-foot">
+          <span class="popup-count"><strong>{{ draftCount }}</strong> GPU{{ draftCount === 1 ? '' : 's' }} match{{ draftCount === 1 ? '' : 'es' }}</span>
+          <div class="popup-actions">
+            <button type="button" class="btn btn-ghost" @click="closeSearch">Cancel</button>
+            <button type="submit" class="btn btn-primary">Show results ↓</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
   </div>
 </template>
