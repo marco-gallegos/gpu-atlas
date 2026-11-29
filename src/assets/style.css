@@ -129,8 +129,20 @@ button { cursor: pointer; }
   border: 1px solid var(--border); border-radius: 7px;
   outline: none; transition: border-color 0.15s;
 }
-.field input:focus, .field select:focus { border-color: var(--green); }
+.field input:focus, .field select:focus { border-color: var(--green); box-shadow: 0 0 0 2px rgba(118, 255, 176, 0.14); }
 .field input::placeholder { color: var(--text-dim); }
+.search-wrap { position: relative; }
+.search-wrap input { padding-right: 46px; -webkit-appearance: none; appearance: none; }
+.search-wrap input::-webkit-search-cancel-button,
+.search-wrap input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+.search-clear {
+  position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px; display: grid; place-items: center;
+  background: var(--surface-3); border: 1px solid var(--border-bright);
+  border-radius: 6px; color: var(--text-muted); font-size: 20px; line-height: 1;
+}
+.search-clear:hover { background: var(--border-bright); color: var(--text); }
+.search-clear:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
 
 /* ─── Compare tray ─── */
 .compare-tray {
@@ -225,6 +237,7 @@ tbody tr:last-child td { border-bottom: none; }
 .results-bar .hint { font-size: 12px; color: var(--text-dim); }
 .empty-state { padding: 60px 20px; text-align: center; color: var(--text-dim); }
 .empty-state strong { display: block; color: var(--text); font-size: 18px; margin-bottom: 6px; }
+.empty-state p { margin: 0 0 14px; font-size: 13px; }
 
 /* ─── Compare panel ─── */
 .compare-panel {
@@ -422,14 +435,23 @@ tbody tr:last-child td { border-bottom: none; }
 
 footer { margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 12px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
+@media (pointer: coarse) {
+  .field input, .field select { min-height: 44px; font-size: 16px; }
+}
 @media (max-width: 900px) {
-  .filter-bar { grid-template-columns: 1fr 1fr; }
+  .filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px; }
+  .search-field { grid-column: 1 / -1; }
+  /* 16px keeps iOS Safari from auto-zooming when a control is focused. */
+  .field input, .field select { min-height: 44px; font-size: 16px; }
+  .reset-btn { min-height: 44px; justify-content: center; }
   .compare-tray { position: static; }
   .app-shell { padding: 0 14px 50px; }
   .score-hero { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   .filter-bar { grid-template-columns: 1fr; }
+  .search-field { grid-column: auto; }
+  .results-bar .hint { flex-basis: 100%; }
   .brand h1 { font-size: 18px; }
   .tab { padding: 10px 12px; font-size: 13px; }
 }

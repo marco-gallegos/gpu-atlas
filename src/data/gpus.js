@@ -56,7 +56,7 @@ export const WIKI = {
   gtx700: 'https://en.wikipedia.org/wiki/GeForce_700_series',
   gtx900: 'https://en.wikipedia.org/wiki/GeForce_900_series',
   gtx10: 'https://en.wikipedia.org/wiki/GeForce_10_series',
-  gtx16: 'https://en.wikipedia.org/wiki/GeForce_16_series',
+  gtx16: 'https://en.wikipedia.org/wiki/GeForce_GTX_16_series',
   rtx20: 'https://en.wikipedia.org/wiki/GeForce_RTX_20_series',
   rtx30: 'https://en.wikipedia.org/wiki/GeForce_RTX_30_series',
   rtx40: 'https://en.wikipedia.org/wiki/GeForce_RTX_40_series',
@@ -367,6 +367,13 @@ const gtx = [
     fp32: 12.15, fp64: 0.38, cc: '6.1', vk: '1.3',
 
     gaming: 34, ai: 11, use: ['Deep learning (legacy)', '4K gaming'], wikiSeries: 'gtx10', officialKey: 'titan' }),
+  g({ name: 'GeForce GTX 1630', family: 'GTX', generation: '16', arch: 'Turing', archKey: 'turing', released: '2022-06-28', price: null,
+    cuda: 512, tmu: 32, rop: 16, boost: 1785, vram: 4, memType: 'GDDR6', bandwidth: 96, bus: 64, tdp: 75, process: 12, pcie: pcie3,
+    fp32: 1.83, fp64: 0.057, fp16: 3.66, cc: '7.5', vk: '1.3',
+    dlss: 'No', dlssNote: 'Turing TU117 lacks tensor cores — no DLSS',
+
+    gaming: 7, ai: 2, use: ['1080p esports', 'Low-power builds'], wikiSeries: 'gtx16', officialKey: 'gtx16',
+    note: 'Late 2022 TU117 refresh with a 64-bit memory bus. Launched without a published NVIDIA MSRP and reviewed poorly against older cards.' }),
   g({ name: 'GeForce GTX 1650', family: 'GTX', generation: '16', arch: 'Turing', archKey: 'turing', released: '2019-04-23', price: 149,
     cuda: 896, tmu: 56, rop: 32, boost: 1665, vram: 4, memType: 'GDDR5', bandwidth: 128, bus: 128, tdp: 75, process: 12, pcie: pcie3,
     fp32: 2.98, fp64: 0.093, fp16: 5.97, cc: '7.5', vk: '1.3',

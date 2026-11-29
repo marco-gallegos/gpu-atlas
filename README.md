@@ -6,8 +6,8 @@ An interactive Vue 3 comparison app for NVIDIA **GeForce GTX**, **Quadro / NVIDI
 
 ## Features
 
-- **89 GPUs** indexed across 22 generations and 10 architectures: Fermi, Kepler, Maxwell, Pascal, Tesla, Volta, Turing, Ampere, Ada Lovelace and Blackwell.
-- **Search & filters** by model name, family, generation, architecture, compute capability or intended use.
+- **90 GPUs** indexed across 22 generations and 10 architectures: Fermi, Kepler, Maxwell, Pascal, Tesla, Volta, Turing, Ampere, Ada Lovelace and Blackwell (including the GeForce GTX 1630).
+- **Search & filters** by model name, family, generation, architecture, compute capability or intended use. Search is token-based and punctuation-tolerant, so `1630`, `gtx 1630` and `gtx-1630` all work.
 - **Sortable comparison table** with gaming and AI index bars, CUDA cores, VRAM, bandwidth, clocks, TDP, compute capability and driver status.
 - **GPU detail view** with full specifications, DLSS support, driver branch, compatibility notes and official/reference links.
 - **Side-by-side comparison** of up to 6 cards, highlighting the best values, with an **Auto / Thin / Horizontal / Full** layout selector. Auto switches to the compact thin table on small landscape screens; Horizontal puts one GPU per row; Full preserves the detailed desktop table.
@@ -34,7 +34,7 @@ Driver and compatibility information is a dated 2026-11-27 snapshot; exact versi
 
 The Vue modules are the source of truth:
 
-- `src/data/gpus.js` — 89 GPU records with specifications, relative indices, derived per-card driver mappings (including Linux notes for legacy cards) and source links.
+- `src/data/gpus.js` — 90 GPU records with specifications, relative indices, derived per-card driver mappings (including Linux notes for legacy cards) and source links.
 - `src/data/drivers.js` — driver branches, lifecycle, compute capability, precision/DLSS/API/framework matrices and references.
 - `src/data/driverSources.js` — provenance registry (URL, source type, publisher date, confidence) for every driver fact.
 - `src/data/gpu-atlas.json` — standalone JSON export of the same dataset for non-Vue consumers. Regenerate with `npm run export:data`.

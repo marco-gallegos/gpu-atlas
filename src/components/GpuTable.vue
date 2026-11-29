@@ -9,7 +9,7 @@ const props = defineProps({
   sortDir: { type: String, required: true },
 })
 
-const emit = defineEmits(['sort', 'toggle', 'detail'])
+const emit = defineEmits(['sort', 'toggle', 'detail', 'reset'])
 
 const columns = [
   { key: 'name', label: 'GPU' },
@@ -111,7 +111,8 @@ const maxAi = computed(() => Math.max(...props.gpus.map(g => g.ai || 0), 1))
     </table>
     <div v-if="!gpus.length" class="empty-state">
       <strong>No GPUs match your filters</strong>
-      Try clearing the search or selecting “All” for family, generation and architecture.
+      <p>Try a different model name, or clear the search and filters.</p>
+      <button class="btn btn-sm btn-primary" @click="emit('reset')">Reset filters</button>
     </div>
   </div>
 </template>

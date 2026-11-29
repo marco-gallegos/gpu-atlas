@@ -1,8 +1,8 @@
 {
   "name": "GPU Atlas",
   "description": "NVIDIA GeForce GTX / RTX and Quadro / RTX workstation comparison dataset",
-  "generated": "2026-11-28T02:49:43.458Z",
-  "gpuCount": 89,
+  "generated": "2026-11-29T04:49:01.502Z",
+  "gpuCount": 90,
   "DRIVER_LINKS": {
     "gameReady": "https://www.nvidia.com/en-us/geforce/drivers/",
     "studio": "https://www.nvidia.com/en-us/studio/download/",
@@ -52,7 +52,7 @@
     "gtx700": "https://en.wikipedia.org/wiki/GeForce_700_series",
     "gtx900": "https://en.wikipedia.org/wiki/GeForce_900_series",
     "gtx10": "https://en.wikipedia.org/wiki/GeForce_10_series",
-    "gtx16": "https://en.wikipedia.org/wiki/GeForce_16_series",
+    "gtx16": "https://en.wikipedia.org/wiki/GeForce_GTX_16_series",
     "rtx20": "https://en.wikipedia.org/wiki/GeForce_RTX_20_series",
     "rtx30": "https://en.wikipedia.org/wiki/GeForce_RTX_30_series",
     "rtx40": "https://en.wikipedia.org/wiki/GeForce_RTX_40_series",
@@ -1549,6 +1549,77 @@
       "generation": "16",
       "arch": "Turing",
       "archKey": "turing",
+      "released": "2022-06-28",
+      "price": null,
+      "cuda": 512,
+      "tmu": 32,
+      "rop": 16,
+      "rt": 0,
+      "tensor": 0,
+      "tensorGen": "—",
+      "boost": 1785,
+      "vram": 4,
+      "memType": "GDDR6",
+      "bandwidth": 96,
+      "bus": 64,
+      "tdp": 75,
+      "process": 12,
+      "pcie": "PCIe 3.0 x16",
+      "fp32": 1.83,
+      "fp16": 3.66,
+      "fp64": 0.057,
+      "tensorTF": null,
+      "cc": "7.5",
+      "dx": "12 (11_0)",
+      "gl": "4.6",
+      "vk": "1.3",
+      "cl": "1.2",
+      "dlss": "No",
+      "dlssNote": "Turing TU117 lacks tensor cores — no DLSS",
+      "rayTracing": false,
+      "nvlink": false,
+      "ecc": false,
+      "driverBranch": "Current GRD / Studio (R621)",
+      "driverLabel": "Current GRD 621.40 WHQL / Studio 621.x",
+      "driverShort": "GRD 621.40",
+      "driverVersion": "621.40 WHQL",
+      "driverDate": "2026-11-23",
+      "driverStatus": "current",
+      "driverSourceIds": [
+        "grd62140",
+        "driverDefinitions"
+      ],
+      "driverSourceTypes": [
+        "Official NVIDIA news / announcement",
+        "Official NVIDIA support article"
+      ],
+      "driverConfidence": "high",
+      "linuxDriverNote": "",
+      "use": [
+        "1080p esports",
+        "Low-power builds"
+      ],
+      "gaming": 7,
+      "ai": 2,
+      "note": "Late 2022 TU117 refresh with a 64-bit memory bus. Launched without a published NVIDIA MSRP and reviewed poorly against older cards.",
+      "name": "GeForce GTX 1630",
+      "wikiSeries": "gtx16",
+      "officialKey": "gtx16",
+      "id": "geforce-gtx-1630",
+      "driverUrl": "https://www.nvidia.com/en-us/geforce/drivers/",
+      "links": {
+        "spec": "https://en.wikipedia.org/wiki/GeForce_GTX_16_series",
+        "official": "https://www.nvidia.com/en-us/geforce/16-series/",
+        "arch": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)",
+        "driver": "https://www.nvidia.com/en-us/geforce/drivers/"
+      }
+    },
+    {
+      "family": "GTX",
+      "segment": "Consumer",
+      "generation": "16",
+      "arch": "Turing",
+      "archKey": "turing",
       "released": "2019-04-23",
       "price": 149,
       "cuda": 896,
@@ -1608,7 +1679,7 @@
       "id": "geforce-gtx-1650",
       "driverUrl": "https://www.nvidia.com/en-us/geforce/drivers/",
       "links": {
-        "spec": "https://en.wikipedia.org/wiki/GeForce_16_series",
+        "spec": "https://en.wikipedia.org/wiki/GeForce_GTX_16_series",
         "official": "https://www.nvidia.com/en-us/geforce/16-series/",
         "arch": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)",
         "driver": "https://www.nvidia.com/en-us/geforce/drivers/"
@@ -1678,7 +1749,7 @@
       "id": "geforce-gtx-1650-super",
       "driverUrl": "https://www.nvidia.com/en-us/geforce/drivers/",
       "links": {
-        "spec": "https://en.wikipedia.org/wiki/GeForce_16_series",
+        "spec": "https://en.wikipedia.org/wiki/GeForce_GTX_16_series",
         "official": "https://www.nvidia.com/en-us/geforce/16-series/",
         "arch": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)",
         "driver": "https://www.nvidia.com/en-us/geforce/drivers/"
@@ -1748,7 +1819,7 @@
       "id": "geforce-gtx-1660",
       "driverUrl": "https://www.nvidia.com/en-us/geforce/drivers/",
       "links": {
-        "spec": "https://en.wikipedia.org/wiki/GeForce_16_series",
+        "spec": "https://en.wikipedia.org/wiki/GeForce_GTX_16_series",
         "official": "https://www.nvidia.com/en-us/geforce/16-series/",
         "arch": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)",
         "driver": "https://www.nvidia.com/en-us/geforce/drivers/"
@@ -1818,7 +1889,7 @@
       "id": "geforce-gtx-1660-super",
       "driverUrl": "https://www.nvidia.com/en-us/geforce/drivers/",
       "links": {
-        "spec": "https://en.wikipedia.org/wiki/GeForce_16_series",
+        "spec": "https://en.wikipedia.org/wiki/GeForce_GTX_16_series",
         "official": "https://www.nvidia.com/en-us/geforce/16-series/",
         "arch": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)",
         "driver": "https://www.nvidia.com/en-us/geforce/drivers/"
@@ -1888,7 +1959,7 @@
       "id": "geforce-gtx-1660-ti",
       "driverUrl": "https://www.nvidia.com/en-us/geforce/drivers/",
       "links": {
-        "spec": "https://en.wikipedia.org/wiki/GeForce_16_series",
+        "spec": "https://en.wikipedia.org/wiki/GeForce_GTX_16_series",
         "official": "https://www.nvidia.com/en-us/geforce/16-series/",
         "arch": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)",
         "driver": "https://www.nvidia.com/en-us/geforce/drivers/"

@@ -17,15 +17,33 @@ const sortDir = ref('desc')
 const selected = ref([])
 const detailId = ref(null)
 
+// Normalize punctuation and whitespace so "gtx-1630", "GTX  1630" and "1630"
+// all find the same card. Every token must match somewhere in the record.
+function normalizeSearch(value) {
+  return String(value ?? '').toLowerCase().replace(/[^a-z0-9.]+/g, ' ').trim()
+}
+
+const searchTokens = computed(() => normalizeSearch(query.value).split(' ').filter(Boolean))
+const searchable = computed(() => new Map(gpus.map(gpu => [gpu.id, normalizeSearch([
+  gpu.id,
+  gpu.name,
+  gpu.arch,
+  gpu.family,
+  gpu.generation,
+  gpu.cc,
+  `compute capability ${gpu.cc}`,
+  gpu.segment,
+  ...gpu.use,
+].join(' '))])))
+
 const filtered = computed(() => {
-  const q = query.value.trim().toLowerCase()
   const list = gpus.filter(gpu => {
     if (family.value !== 'All' && !gpu.family.includes(family.value)) return false
     if (generation.value !== 'All' && gpu.generation !== generation.value) return false
     if (architecture.value !== 'All' && gpu.arch !== architecture.value) return false
-    if (!q) return true
-    return [gpu.name, gpu.arch, gpu.family, gpu.generation, gpu.cc, ...gpu.use]
-      .join(' ').toLowerCase().includes(q)
+    if (!searchTokens.value.length) return true
+    const haystack = searchable.value.get(gpu.id) || ''
+    return searchTokens.value.every(token => haystack.includes(token))
   })
   return list.sort((a, b) => {
     const av = a[sortKey.value]
@@ -94,33 +112,45 @@ window.addEventListener('keydown', handleKey)
 
     <main v-if="tab === 'compare'">
       <div class="filter-bar">
-        <div class="field">
+        <div class="field search-field">
           <label for="search">Search</label>
-          <input id="search" v-model="query" type="search" placeholder="Model, architecture, compute capability, use case…" />
+          <div class="search-wrap">
+            <input
+              id="search"
+              v-model="query"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              enterkeyhint="search"
+              placeholder="Model, arch, CC or use case…"
+              @keydown.esc="query = ''"
+            />
+            <button v-if="query" class="search-clear" aria-label="Clear search" @click="query = ''">×</button>
+          </div>
         </div>
-        <div class="field">
+        <div class="field family-field">
           <label for="family">Family</label>
           <select id="family" v-model="family">
             <option v-for="f in families" :key="f" :value="f">{{ f }}</option>
           </select>
         </div>
-        <div class="field">
+        <div class="field generation-field">
           <label for="generation">Generation</label>
           <select id="generation" v-model="generation">
             <option v-for="g in generations" :key="g" :value="g">{{ g }}</option>
           </select>
         </div>
-        <div class="field">
+        <div class="field architecture-field">
           <label for="architecture">Architecture</label>
           <select id="architecture" v-model="architecture">
             <option v-for="a in architectures" :key="a" :value="a">{{ a }}</option>
           </select>
         </div>
-        <button class="btn btn-ghost" @click="clearFilters">Reset</button>
+        <button class="btn btn-ghost reset-btn" @click="clearFilters">Reset</button>
       </div>
 
       <div class="results-bar">
-        <h2>{{ filtered.length }} GPU{{ filtered.length === 1 ? '' : 's' }}</h2>
+        <h2>{{ filtered.length }} GPU{{ filtered.length === 1 ? '' : 's' }} <span class="dim">/ {{ gpus.length }}</span></h2>
         <span class="hint">Click a GPU name for full details · tick the box to compare up to 6 cards · click a column header to sort</span>
       </div>
 
@@ -132,6 +162,7 @@ window.addEventListener('keydown', handleKey)
         @sort="setSort"
         @toggle="toggleSelected"
         @detail="detailId = $event"
+        @reset="clearFilters"
       />
 
       <div class="compare-tray">
