@@ -8,7 +8,7 @@ An interactive Vue 3 comparison app for NVIDIA **GeForce GTX**, **Quadro / NVIDI
 
 - **90 GPUs** indexed across 22 generations and 10 architectures: Fermi, Kepler, Maxwell, Pascal, Tesla, Volta, Turing, Ampere, Ada Lovelace and Blackwell (including the GeForce GTX 1630).
 - **Search & filters** by model name, family, generation, architecture, compute capability or intended use. Search is token-based and punctuation-tolerant, so `1630`, `gtx 1630` and `gtx-1630` all work.
-- **Sortable comparison table** with gaming and AI index bars, CUDA cores, VRAM, bandwidth, clocks, TDP, compute capability and driver status.
+- **Sortable comparison table** with gaming and AI index bars, CUDA cores, VRAM, bandwidth, clocks, TDP, compute capability and driver status. Below 900 px, CSS turns each row into a labelled card with a scrollable sort strip — no duplicate mobile component, following the [CSS-Tricks responsive-table pattern](https://css-tricks.com/responsive-data-tables/).
 - **GPU detail view** with full specifications, DLSS support, driver branch, compatibility notes and official/reference links.
 - **Side-by-side comparison** of up to 6 cards, highlighting the best values, with an **Auto / Thin / Horizontal / Full** layout selector. Auto switches to the compact thin table on small landscape screens; Horizontal puts one GPU per row; Full preserves the detailed desktop table.
 - **Drivers & Compatibility** section covering Game Ready, Studio, RTX Enterprise and Legacy branches; Ubuntu / Linux guidance (including the Quadro P620 Pascal → 580 branch cutover); support timeline; CUDA compute capability; precision matrix (FP32/FP16/BF16/FP8/FP4); and DLSS feature support.

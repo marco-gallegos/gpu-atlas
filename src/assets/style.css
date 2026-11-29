@@ -455,3 +455,132 @@ footer { margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--border
   .brand h1 { font-size: 18px; }
   .tab { padding: 10px 12px; font-size: 13px; }
 }
+
+/* ─── CSS-only table → cards ───
+   Based on the responsive-table pattern documented by CSS-Tricks:
+   https://css-tricks.com/responsive-data-tables/
+   Table elements become blocks, the header becomes a scrollable sort strip,
+   and ::before restores the column labels. No duplicate mobile component. */
+@media (max-width: 900px) {
+  .table-wrap {
+    overflow: visible;
+    max-height: none;
+    background: transparent;
+    border: 0;
+  }
+  .table-wrap table { display: block; min-width: 0; width: 100%; }
+
+  .table-wrap thead {
+    display: block;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 12px;
+    padding-bottom: 2px;
+  }
+  .table-wrap thead tr { display: flex; gap: 6px; width: max-content; }
+  .table-wrap thead tr::before {
+    content: 'Sort:';
+    align-self: center;
+    color: var(--text-dim);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+  }
+  .table-wrap thead th {
+    position: static;
+    display: inline-block;
+    width: auto;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-2);
+    font-size: 10px;
+  }
+  .table-wrap thead th.no-sort { display: none; }
+
+  .table-wrap tbody { display: grid; gap: 12px; }
+  .table-wrap tbody tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    padding: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  }
+  .table-wrap tbody tr:hover { background: var(--surface-2); }
+  .table-wrap tbody tr.selected { border-color: var(--green); background: rgba(118, 255, 176, 0.05); }
+
+  .table-wrap tbody td {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+    padding: 6px 0;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    white-space: normal;
+    font-size: 12px;
+  }
+  .table-wrap tbody td:last-child { border-bottom: 0; }
+  .table-wrap tbody td::before {
+    content: var(--label, '');
+    flex: 0 0 38%;
+    color: var(--text-dim);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+  }
+
+  /* Pair compact numeric fields so cards stay short enough to scan.
+     Architecture and Released stay full width to avoid wrapping their labels. */
+  .table-wrap tbody td:nth-of-type(n + 3):nth-of-type(-n + 14):not(:nth-of-type(5)):not(:nth-of-type(6)) { grid-column: auto; }
+
+  .table-wrap tbody td:nth-of-type(3) { --label: 'Family'; }
+  .table-wrap tbody td:nth-of-type(4) { --label: 'Gen'; }
+  .table-wrap tbody td:nth-of-type(5) { --label: 'Architecture'; }
+  .table-wrap tbody td:nth-of-type(6) { --label: 'Released'; }
+  .table-wrap tbody td:nth-of-type(7) { --label: 'Gaming'; }
+  .table-wrap tbody td:nth-of-type(8) { --label: 'AI'; }
+  .table-wrap tbody td:nth-of-type(9) { --label: 'CUDA cores'; }
+  .table-wrap tbody td:nth-of-type(10) { --label: 'VRAM'; }
+  .table-wrap tbody td:nth-of-type(11) { --label: 'Bandwidth'; }
+  .table-wrap tbody td:nth-of-type(12) { --label: 'Boost'; }
+  .table-wrap tbody td:nth-of-type(13) { --label: 'TDP'; }
+  .table-wrap tbody td:nth-of-type(14) { --label: 'CC'; }
+  .table-wrap tbody td:nth-of-type(15) { --label: 'Driver'; }
+
+  /* Card header: GPU name spans the card, comparison checkbox sits top-right. */
+  .table-wrap tbody td:nth-of-type(1) {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  .table-wrap tbody td:nth-of-type(1)::before,
+  .table-wrap tbody td:nth-of-type(2)::before { content: none; }
+  .table-wrap tbody td:nth-of-type(2) {
+    display: block;
+    padding: 0 44px 10px 0;
+    border-bottom: 1px solid var(--border-bright);
+  }
+  .table-wrap tbody .gpu-name { font-size: 15px; }
+  .table-wrap tbody .check { width: 20px; height: 20px; }
+  .table-wrap tbody .score-cell { min-width: 0; }
+  .table-wrap tbody .score-bar-wrap { flex: 1; min-width: 0; }
+  .table-wrap tbody .score-bar { min-width: 30px; }
+  .table-wrap .empty-state {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+}
